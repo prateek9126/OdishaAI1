@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masthishq — AI-Powered Cognitive Assistance Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="public-header">
+    <div class="container public-nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Masthishq Home">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18"/>
+            <path d="M3 12h18"/>
+          </svg>
+        </span>
+        <span>Masthishq</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#problem" class="nav-link">The Problem</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#privacy" class="nav-link">Privacy &amp; Security</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-login-desktop">Log In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+        <button class="btn-icon mobile-menu-btn" id="publicMenuBtn" aria-label="Toggle navigation menu" style="display: none;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="public-mobile-drawer" id="publicMobileDrawer">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="#problem" class="nav-link">The Problem</a>
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#how-it-works" class="nav-link">How It Works</a>
+    <a href="#privacy" class="nav-link">Privacy &amp; Security</a>
+    <a href="login.html" class="nav-link">Log In</a>
+    <a href="register.html" class="btn btn-primary" style="margin-top: var(--space-2);">Get Started</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Cognitive Support &amp; Memory Assistance
+        </div>
+        <h1 class="hero-title">Your memories, connected to your everyday life.</h1>
+        <p class="hero-desc">
+          Masthishq connects personal memories, familiar people, everyday objects, and important events to provide contextual assistance for individuals experiencing memory difficulties.
+        </p>
+        <div class="hero-actions">
+          <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+          <a href="register.html" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+      </div>
+
+      <!-- Functional Personal Memory Graph Diagram Preview -->
+      <div class="hero-visual-card">
+        <div class="hero-graph-diagram">
+          <div class="flex items-center justify-between" style="margin-bottom: var(--space-4); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-2);">
+            <span style="font-size: var(--font-size-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
+              Personal Memory Graph • Contextual Resolution
+            </span>
+            <span class="badge badge-verified"><span class="badge-dot"></span> Evidence-Verified</span>
+          </div>
+
+          <!-- SVG Visual Graphic representing the 4 nodes -->
+          <svg viewBox="0 0 420 230" width="100%" height="230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Connecting lines -->
+            <line x1="210" y1="115" x2="80" y2="60" stroke="#E5E5E5" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="210" y1="115" x2="340" y2="60" stroke="#E5E5E5" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="210" y1="115" x2="80" y2="175" stroke="#E5E5E5" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="210" y1="115" x2="340" y2="175" stroke="#E5E5E5" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+            <!-- Center Node: AI Assistant Core -->
+            <rect x="150" y="85" width="120" height="60" rx="8" fill="#111111"/>
+            <text x="210" y="112" fill="#FFFFFF" font-family="Inter" font-size="12" font-weight="600" text-anchor="middle">Masthishq Core</text>
+            <text x="210" y="128" fill="#8E8E93" font-family="Inter" font-size="9" text-anchor="middle">Adaptive AI Context</text>
+
+            <!-- Node 1: People -->
+            <rect x="20" y="35" width="120" height="50" rx="6" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.5"/>
+            <circle cx="40" cy="60" r="10" fill="#F7F7F7"/>
+            <text x="40" y="64" fill="#111111" font-family="Inter" font-size="9" font-weight="600" text-anchor="middle">SJ</text>
+            <text x="60" y="55" fill="#111111" font-family="Inter" font-size="11" font-weight="600">Sarah Jenkins</text>
+            <text x="60" y="68" fill="#2563EB" font-family="Inter" font-size="9">Daughter &amp; Caregiver</text>
+
+            <!-- Node 2: Objects -->
+            <rect x="280" y="35" width="120" height="50" rx="6" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.5"/>
+            <text x="295" y="55" fill="#111111" font-family="Inter" font-size="11" font-weight="600">Reading Glasses</text>
+            <text x="295" y="68" fill="#666666" font-family="Inter" font-size="9">Bedside Table • 8:42 AM</text>
+
+            <!-- Node 3: Routine / Reminders -->
+            <rect x="20" y="150" width="120" height="50" rx="6" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.5"/>
+            <text x="35" y="170" fill="#111111" font-family="Inter" font-size="11" font-weight="600">Morning Regimen</text>
+            <text x="35" y="183" fill="#15803D" font-family="Inter" font-size="9">Donepezil 10mg • Taken</text>
+
+            <!-- Node 4: Personal Event -->
+            <rect x="280" y="150" width="120" height="50" rx="6" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1.5"/>
+            <text x="295" y="170" fill="#111111" font-family="Inter" font-size="11" font-weight="600">Sunday Dinner</text>
+            <text x="295" y="183" fill="#666666" font-family="Inter" font-size="9">Lakehouse with Leo</text>
+          </svg>
+
+          <div class="flex items-center justify-between" style="margin-top: var(--space-3); font-size: var(--font-size-xs); color: var(--text-secondary);">
+            <span>Graph Entities: 4 Verified</span>
+            <a href="dashboard.html" style="color: var(--accent-blue); font-weight: 500;">Preview Live Interface &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section A: The Problem -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Cognitive Challenges</span>
+        <h2 class="section-title">The Realities of Memory Difficulty</h2>
+        <p class="section-description">
+          Cognitive changes introduce subtle, progressive disruptions in daily living. Masthishq addresses four critical challenges faced by individuals and their families.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="problem-title">Recognizing Familiar People</h3>
+          <p class="problem-desc">
+            Hesitation in identifying relatives, long-time friends, or visiting clinical providers creates disorientation and social withdrawal.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="problem-title">Remembering Important Events</h3>
+          <p class="problem-desc">
+            Forgetting recent family gatherings, doctor consultations, or milestones weakens connection to personal history and life continuity.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3 class="problem-title">Locating Everyday Belongings</h3>
+          <p class="problem-desc">
+            Misplacing prescription eyeglasses, keys, pill organizers, or phones leads to frustration, anxiety, and repetitive searching.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="problem-title">Maintaining Daily Routines</h3>
+          <p class="problem-desc">
+            Keeping track of medication schedules, dietary timing, and physical exercises requires consistent, gentle, and respectful reminders.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section B: Our Approach -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">System Architecture</span>
+        <h2 class="section-title">A Grounded, Evidence-Based Approach</h2>
+        <p class="section-description">
+          Rather than relying on generic conversational models, Masthishq builds a verified cognitive anchor structured around the user's authentic life.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-card">
+          <span class="approach-number">Pillar 01</span>
+          <h3 class="approach-title">Personal Memory Graph</h3>
+          <p class="approach-desc">
+            A structured relational network that cross-indexes people, domestic spaces, physical possessions, family chronologies, and verified historical events into a contextual map.
+          </p>
+          <div class="approach-feature-list">
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Relational queries across people and locations</span>
+            </div>
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Persistent memory anchors with chronological indexing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-card">
+          <span class="approach-number">Pillar 02</span>
+          <h3 class="approach-title">Evidence-Verified Memory</h3>
+          <p class="approach-desc">
+            To prevent confusion, every memory entity is backed by authentic supporting evidence—photographs, caregiver confirmations, physician schedules, or residential records.
+          </p>
+          <div class="approach-feature-list">
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Caregiver audit workflow before memory commits</span>
+            </div>
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Source metadata traceability on all responses</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-card">
+          <span class="approach-number">Pillar 03</span>
+          <h3 class="approach-title">Adaptive Assistance</h3>
+          <p class="approach-desc">
+            The interface automatically adapts its complexity, typography, and response density based on the user's cognitive comfort, avoiding cognitive overwhelm or infantilization.
+          </p>
+          <div class="approach-feature-list">
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Calm, non-intrusive notification cadence</span>
+            </div>
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>High-legibility typography and high-contrast modes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-card">
+          <span class="approach-number">Pillar 04</span>
+          <h3 class="approach-title">Multimodal AI</h3>
+          <p class="approach-desc">
+            Integrates spoken voice prompts, visual camera identification, and text interactions so users can query their memories naturally in whatever medium feels most comfortable.
+          </p>
+          <div class="approach-feature-list">
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Voice query input with clear transcription</span>
+            </div>
+            <div class="approach-feature-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>Visual object and photo face recognition support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section C: Core Features (6 Cards) -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Platform Capabilities</span>
+        <h2 class="section-title">Core Platform Features</h2>
+        <p class="section-description">
+          Engineered to provide immediate utility for patients while maintaining clarity and oversight for caregivers.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4l3 3"/>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Personal Memory Retrieval</h3>
+          <p class="feature-card-desc">
+            Instantly answers questions about family history, home details, past experiences, and daily schedules using verified autobiographical facts.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Face and Relationship Recognition</h3>
+          <p class="feature-card-desc">
+            Presents relationship context, recent interactions, and shared memories whenever a visitor, clinician, or relative is referenced.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Object Location History</h3>
+          <p class="feature-card-desc">
+            Tracks essential everyday items—including eyeglasses, keys, medication organizers, and bags—recording last known locations and detection timestamps.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Cognitive Difficulty Profiling</h3>
+          <p class="feature-card-desc">
+            Respectfully analyzes interaction frequency patterns to identify recurring memory bottlenecks without generating speculative diagnostic labels.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Adaptive Assistance</h3>
+          <p class="feature-card-desc">
+            Tailors prompt phrasing, voice speed, and confirmation dialogues to reduce confusion, preserving independence and daily agency.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feature-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Caregiver Dashboard</h3>
+          <p class="feature-card-desc">
+            A dedicated portal for family members and care professionals to verify new memories, monitor assistance patterns, and maintain routine schedules.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section D: How It Works (4-Step Process) -->
+  <section class="section section-alt" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Operational Flow</span>
+        <h2 class="section-title">How Masthishq Works</h2>
+        <p class="section-description">
+          A four-step loop that turns scattered daily interactions into calm, evidence-based orientation.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="process-number-badge">1</div>
+          <h3 class="process-title">Capture Information</h3>
+          <p class="process-desc">
+            Patient voice notes, photos, routine logs, and caregiver submissions are gathered continuously through accessible touchpoints.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="process-number-badge">2</div>
+          <h3 class="process-title">Understand Context</h3>
+          <p class="process-desc">
+            The platform interprets temporal clues, relationships, physical domestic locations, and user history to determine immediate context.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="process-number-badge">3</div>
+          <h3 class="process-title">Retrieve Memories</h3>
+          <p class="process-desc">
+            The Personal Memory Graph traverses verified nodes to extract the exact fact, location, or relationship needed to answer the query.
+          </p>
+        </div>
+
+        <div class="process-step">
+          <div class="process-number-badge">4</div>
+          <h3 class="process-title">Provide Assistance</h3>
+          <p class="process-desc">
+            Information is presented clearly through spoken voice or clean visual cards, accompanied by verification sources for peace of mind.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section E: Privacy and Security -->
+  <section class="section" id="privacy">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Ethics &amp; Compliance</span>
+        <h2 class="section-title">Privacy, Consent, and Verification</h2>
+        <p class="section-description">
+          Cognitive data is deeply personal. Masthishq operates under strict healthcare data handling principles.
+        </p>
+      </div>
+
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <h3 class="privacy-card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-blue);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Explicit Patient &amp; Proxy Consent
+          </h3>
+          <p class="privacy-card-desc">
+            Every memory recorded requires voluntary enrollment and designated caregiver proxy authorization, adhering to established medical proxy standards.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3 class="privacy-card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-blue);"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Multi-Tier Access Control
+          </h3>
+          <p class="privacy-card-desc">
+            Granular permissions ensure private personal thoughts remain restricted while clinical routines and medication reminders are shared with care coordinators.
+          </p>
+        </div>
+
+        <div class="privacy-card">
+          <h3 class="privacy-card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-blue);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Evidence-Verified Memory
+          </h3>
+          <p class="privacy-card-desc">
+            Unverified assumptions are never shown as fact. Memories require corroboration by family or caregivers before being committed as verified truth.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Public Footer -->
+  <footer class="public-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: var(--space-3);">
+            <span class="brand-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3v18"/>
+                <path d="M3 12h18"/>
+              </svg>
+            </span>
+            <span>Masthishq</span>
+          </a>
+          <p style="font-size: var(--font-size-xs); color: var(--text-secondary); max-width: 320px; line-height: 1.55;">
+            An AI-powered cognitive assistance platform connecting personal memories, familiar people, and everyday objects for individuals with memory difficulties.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Platform</h4>
+          <div class="footer-links">
+            <a href="dashboard.html" class="footer-link">Patient Dashboard</a>
+            <a href="assistant.html" class="footer-link">AI Memory Assistant</a>
+            <a href="memories.html" class="footer-link">Personal Memories</a>
+            <a href="people.html" class="footer-link">Recognized People</a>
+            <a href="objects.html" class="footer-link">Tracked Objects</a>
+            <a href="timeline.html" class="footer-link">Memory Timeline</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Care &amp; Governance</h4>
+          <div class="footer-links">
+            <a href="caregiver.html" class="footer-link">Caregiver Dashboard</a>
+            <a href="settings.html" class="footer-link">Accessibility &amp; Settings</a>
+            <a href="privacy.html" class="footer-link">Privacy Policy</a>
+            <a href="terms.html" class="footer-link">Terms &amp; Conditions</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Support &amp; Contact</h4>
+          <div class="footer-links">
+            <span class="footer-link" style="color: var(--text-primary); font-weight: 500;">Clinical Support Inquiries</span>
+            <span class="footer-link">support@masthishq.health</span>
+            <span class="footer-link">+1 (800) 555-0199</span>
+            <span class="footer-link" style="color: var(--text-muted); font-size: 11px;">Mon–Fri 8:00 AM – 6:00 PM EST</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-disclaimer">
+          <strong>Important Clinical Disclaimer:</strong> Masthishq is a cognitive support and personal memory organizational system. It is not an emergency response service or diagnostic medical device. For urgent acute medical conditions, contact emergency medical services immediately.
+        </div>
+        <div>
+          &copy; 2026 Masthishq Healthcare Technologies. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>

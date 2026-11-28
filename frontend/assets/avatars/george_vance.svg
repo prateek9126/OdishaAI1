@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="georgeClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#georgeClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#F0FDF4"/>
+    <circle cx="60" cy="60" r="54" fill="#BBF7D0"/>
+
+    <!-- Clothing: Forest Green Sweater Vest over Oxford Shirt -->
+    <path d="M22 120 C22 92 38 82 60 82 C82 82 98 92 98 120 Z" fill="#15803D"/>
+    <path d="M48 84 L60 102 L72 84 Z" fill="#F8FAFC"/>
+    <!-- Collar & Tie -->
+    <polygon points="58,90 62,90 63,120 57,120" fill="#991B1B"/>
+
+    <!-- Neck -->
+    <rect x="52" y="66" width="16" height="20" rx="2" fill="#EFCBB2"/>
+
+    <!-- Head / Face -->
+    <path d="M40 48 C40 34 49 30 60 30 C71 30 80 34 80 48 C80 64 71 74 60 74 C49 74 40 64 40 48 Z" fill="#FADBC7"/>
+
+    <!-- Hair: Silver/White side hair, parted neatly -->
+    <path d="M38 48 C36 32 46 22 62 22 C76 22 83 30 82 46 C78 36 70 30 58 30 C46 30 40 38 38 48 Z" fill="#94A3B8"/>
+    <path d="M40 36 C44 26 52 24 60 25" fill="#CBD5E1"/>
+
+    <!-- Mustache: Distinguished silver handlebar mustache -->
+    <path d="M48 62 C52 58 58 60 60 62 C62 60 68 58 72 62 C69 66 63 65 60 63 C57 65 51 66 48 62 Z" fill="#94A3B8"/>
+
+    <!-- Ears -->
+    <circle cx="39" cy="52" r="3.8" fill="#FADBC7"/>
+    <circle cx="81" cy="52" r="3.8" fill="#FADBC7"/>
+
+    <!-- Eyes (Wise, kind) -->
+    <circle cx="50" cy="49" r="2.2" fill="#1E293B"/>
+    <circle cx="70" cy="49" r="2.2" fill="#1E293B"/>
+
+    <!-- Eyebrows (Prominent silver) -->
+    <path d="M45 42 Q50 39 55 42" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M65 42 Q70 39 75 42" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M59 48 Q60 56 63 56" fill="none" stroke="#CB8E6B" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#86EFAC" stroke-width="3"/>
+</svg>

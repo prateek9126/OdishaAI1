@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="arthurClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#arthurClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#FEF3C7"/>
+    <circle cx="60" cy="60" r="54" fill="#FDE68A"/>
+
+    <!-- Clothing: Warm Tweed Cardigan & White Shirt -->
+    <path d="M22 120 C22 92 38 82 60 82 C82 82 98 92 98 120 Z" fill="#78350F"/>
+    <path d="M48 84 L60 102 L72 84 Z" fill="#F8FAFC"/>
+    <line x1="60" y1="102" x2="60" y2="120" stroke="#451A03" stroke-width="2"/>
+
+    <!-- Neck -->
+    <rect x="52" y="66" width="16" height="20" rx="2" fill="#EFCBB2"/>
+
+    <!-- Head / Face -->
+    <path d="M40 48 C40 34 49 30 60 30 C71 30 80 34 80 48 C80 64 71 74 60 74 C49 74 40 64 40 48 Z" fill="#FADBC7"/>
+
+    <!-- Hair: Silver/White side hair, bald top -->
+    <path d="M38 52 C36 40 37 32 44 26 C48 24 53 26 55 28 C48 28 42 34 40 48 Z" fill="#CBD5E1"/>
+    <path d="M82 52 C84 40 83 32 76 26 C72 24 67 26 65 28 C72 28 78 34 80 48 Z" fill="#CBD5E1"/>
+
+    <!-- Ears -->
+    <circle cx="39" cy="52" r="3.8" fill="#FADBC7"/>
+    <circle cx="81" cy="52" r="3.8" fill="#FADBC7"/>
+
+    <!-- Spectacles -->
+    <circle cx="49" cy="50" r="7" fill="none" stroke="#78350F" stroke-width="1.6"/>
+    <circle cx="71" cy="50" r="7" fill="none" stroke="#78350F" stroke-width="1.6"/>
+    <line x1="56" y1="50" x2="64" y2="50" stroke="#78350F" stroke-width="1.6"/>
+    <line x1="39" y1="50" x2="42" y2="50" stroke="#78350F" stroke-width="1.4"/>
+    <line x1="78" y1="50" x2="81" y2="50" stroke="#78350F" stroke-width="1.4"/>
+
+    <!-- Eyes (behind glasses) -->
+    <circle cx="49" cy="50" r="2.2" fill="#1E293B"/>
+    <circle cx="71" cy="50" r="2.2" fill="#1E293B"/>
+
+    <!-- Eyebrows (White/Silver) -->
+    <path d="M44 41 Q49 39 54 41" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M66 41 Q71 39 76 41" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M59 50 Q60 58 63 58" fill="none" stroke="#CB8E6B" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Gentle wise smile -->
+    <path d="M53 64 Q60 68 67 64" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#FCD34D" stroke-width="3"/>
+</svg>

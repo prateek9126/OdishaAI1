@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="marcusClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#marcusClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#F8FAFC"/>
+    <circle cx="60" cy="60" r="54" fill="#E2E8F0"/>
+
+    <!-- Clothing: Dark Charcoal Blazer & Collared Shirt -->
+    <path d="M22 120 C22 92 38 82 60 82 C82 82 98 92 98 120 Z" fill="#334155"/>
+    <path d="M48 84 L60 102 L72 84 Z" fill="#F1F5F9"/>
+    <!-- Navy Tie -->
+    <polygon points="58,90 62,90 64,120 56,120" fill="#1E3A8A"/>
+
+    <!-- Neck -->
+    <rect x="52" y="66" width="16" height="20" rx="2" fill="#EFCBB2"/>
+
+    <!-- Head / Face (Structured mature jaw) -->
+    <path d="M40 48 C40 34 48 30 60 30 C72 30 80 34 80 48 C80 64 72 74 60 74 C48 74 40 64 40 48 Z" fill="#FADBC7"/>
+
+    <!-- Hair: Dignified silver-grey side-parted hair -->
+    <path d="M38 46 C36 32 46 22 62 22 C76 22 83 30 82 44 C78 34 70 28 58 28 C46 28 41 36 38 46 Z" fill="#64748B"/>
+    <path d="M38 44 C37 40 38 33 44 26 C48 24 55 24 58 28" fill="#94A3B8"/>
+    <!-- Sideburns -->
+    <rect x="38" y="44" width="3" height="10" rx="1" fill="#64748B"/>
+    <rect x="79" y="44" width="3" height="10" rx="1" fill="#64748B"/>
+
+    <!-- Ears -->
+    <circle cx="39" cy="52" r="3.8" fill="#FADBC7"/>
+    <circle cx="81" cy="52" r="3.8" fill="#FADBC7"/>
+
+    <!-- Eyes (Gentle, warm) -->
+    <circle cx="49" cy="50" r="2.2" fill="#1E293B"/>
+    <circle cx="71" cy="50" r="2.2" fill="#1E293B"/>
+
+    <!-- Eyebrows (Thicker, silver-grey) -->
+    <path d="M44 43 Q49 41 54 43" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+    <path d="M66 43 Q71 41 76 43" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Gentle laugh lines around eyes -->
+    <path d="M42 50 L44 50" stroke="#D19C7C" stroke-width="1"/>
+    <path d="M76 50 L78 50" stroke="#D19C7C" stroke-width="1"/>
+
+    <!-- Nose -->
+    <path d="M59 50 Q60 58 63 58" fill="none" stroke="#CB8E6B" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Warm, serene smile -->
+    <path d="M52 64 Q60 68 68 64" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#CBD5E1" stroke-width="3"/>
+</svg>

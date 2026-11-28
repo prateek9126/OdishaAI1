@@ -1,0 +1,61 @@
+# Render Blueprint Specification for Masthishq Cognitive Assistance Platform
+# https://render.com/docs/blueprint-spec
+
+version: "1"
+
+services:
+  # ==========================================
+  # 1. Masthishq Backend API & AI Engine
+  # ==========================================
+  - type: web
+    name: masthishq-backend
+    runtime: node
+    plan: starter
+    region: oregon
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node database/init_db.js && node src/server.js
+    healthCheckPath: /api/health
+    disk:
+      name: masthishq-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATABASE_PATH
+        value: /var/data/masthishq.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: GEMINI_EMBEDDING_MODEL
+        value: text-embedding-004
+
+  # ==========================================
+  # 2. Masthishq Static Healthcare Frontend
+  # ==========================================
+  - type: web
+    name: masthishq-frontend
+    runtime: static
+    plan: free
+    region: oregon
+    rootDir: frontend
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://masthishq-backend.onrender.com/api/*
+      - type: rewrite
+        source: /uploads/*
+        destination: https://masthishq-backend.onrender.com/uploads/*

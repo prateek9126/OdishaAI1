@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Accessibility — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" aria-label="Application Sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span>Masthishq</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Navigation</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="assistant.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Assistant</span>
+        </a>
+        <a href="memories.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>My Memories</span>
+        </a>
+        <a href="people.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>People</span>
+        </a>
+        <a href="family-tree.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0l-7 4m7-4l7 4"/></svg>
+          <span>Family Memory Tree</span>
+        </a>
+        <a href="objects.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Objects</span>
+        </a>
+        <a href="timeline.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span data-i18n="nav.timeline">Memory Timeline</span>
+        </a>
+        <a href="demo.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="nav.demo" style="font-weight: 600;">Hackathon Demo</span>
+        </a>
+        <a href="onboarding.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-i18n="nav.onboarding">Getting Started</span>
+        </a>
+        <a href="settings.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label">View Mode</div>
+          <a href="caregiver.html" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 11px;">
+            Switch to Caregiver View &rarr;
+          </a>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="avatar-placeholder avatar-sm">EV</div>
+          <div class="user-profile-info">
+            <div class="user-name">Eleanor Vance</div>
+            <div class="user-role-label">Patient Memory Space</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="header-title-wrap">
+            <h1 class="header-page-title">User Settings &amp; Preferences</h1>
+            <span class="header-page-subtitle">Configure accessibility, privacy controls, and account settings</span>
+          </div>
+        </div>
+
+        <div class="header-right" style="display: flex; gap: 8px; align-items: center;">
+          <!-- Text Sizing -->
+          <div style="display: flex; gap: 2px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 4px;">
+            <button class="btn-text" onclick="setQuickFontSize('normal')" style="padding: 2px 6px; font-size: 11px; font-weight: 600;" title="Normal font size">A</button>
+            <button class="btn-text" onclick="setQuickFontSize('large')" style="padding: 2px 6px; font-size: 13px; font-weight: 600;" title="Large font size">A+</button>
+            <button class="btn-text" onclick="setQuickFontSize('xlarge')" style="padding: 2px 6px; font-size: 15px; font-weight: 600;" title="Extra large font size">A++</button>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="header-lang-switcher" style="display: flex; gap: 4px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 6px;">
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Lang:</span>
+            <button class="btn-text" onclick="I18n.switchLanguage('en')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">EN</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('hi')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">HI</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('or')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">OR</button>
+          </div>
+
+          <button class="btn btn-primary btn-sm" onclick="saveAllPreferences()">Save Changes</button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6);">
+
+          <!-- 1. Profile Information -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile Information
+              </h3>
+            </div>
+            <div class="card-body">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                <div class="form-group">
+                  <label class="form-label" for="settingName">Full Name</label>
+                  <input type="text" id="settingName" class="form-input" value="Eleanor Vance">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingEmergency">Primary Emergency Contact</label>
+                  <input type="text" id="settingEmergency" class="form-input" value="Sarah Jenkins (Daughter) - +1 (555) 234-5678">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingPhysician">Attending Physician</label>
+                  <input type="text" id="settingPhysician" class="form-input" value="Dr. Robert Hayes (Neurologist)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingRole">Active Platform Role</label>
+                  <input type="text" id="settingRole" class="form-input" value="Patient (Memory Space)" readonly style="background-color: var(--bg-light);">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Accessibility Preferences -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                Accessibility Preferences
+              </h3>
+              <span class="badge badge-blue">Cognitive Comfort</span>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label class="form-label" for="fontSizeSetting">Text Size Scaling</label>
+                <select id="fontSizeSetting" class="form-select" onchange="previewFontSize(this.value)">
+                  <option value="normal">Standard Font Size (Recommended)</option>
+                  <option value="large">Large Text (+15% Scaling)</option>
+                  <option value="xlarge">Extra Large Text (+30% Scaling)</option>
+                </select>
+                <span class="form-helper">Increases typography size across all cards, navigation, and assistant messages.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-checkbox-label">
+                  <input type="checkbox" id="highContrastSetting" onchange="previewHighContrast(this.checked)">
+                  <span>
+                    <strong>High Contrast Mode:</strong> Deepens borders and maximizes contrast ratios for enhanced visual legibility.
+                  </span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="form-checkbox-label">
+                  <input type="checkbox" id="reduceMotionSetting" checked>
+                  <span>
+                    <strong>Reduce Motion:</strong> Suppresses interface transitions to minimize distraction.
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Language & Speech Preferences -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Language &amp; Speech Output
+              </h3>
+            </div>
+            <div class="card-body">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+                <div class="form-group">
+                  <label class="form-label" for="langSetting">Display Language</label>
+                  <select id="langSetting" class="form-select">
+                    <option value="en">English (US)</option>
+                    <option value="es">Español (Coming Phase 2)</option>
+                    <option value="hi">Hindi (Coming Phase 2)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="voiceSpeedSetting">Assistant Voice Speed</label>
+                  <select id="voiceSpeedSetting" class="form-select">
+                    <option value="calm">Calm &amp; Deliberate (0.85x speed)</option>
+                    <option value="normal" selected>Normal Speech (1.0x speed)</option>
+                    <option value="fast">Brisk (1.15x speed)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Notification Preferences -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Notification &amp; Routine Alerts
+              </h3>
+            </div>
+            <div class="card-body flex flex-col gap-3">
+              <label class="form-checkbox-label">
+                <input type="checkbox" id="notifMedication" checked>
+                <span><strong>Prescription Regimen Reminders:</strong> Alert at 8:30 AM and 8:00 PM for scheduled medication.</span>
+              </label>
+              <label class="form-checkbox-label">
+                <input type="checkbox" id="notifOrientation" checked>
+                <span><strong>Daily Morning Orientation Summary:</strong> Provide gentle day-of-week and weather orientation upon opening app.</span>
+              </label>
+              <label class="form-checkbox-label">
+                <input type="checkbox" id="notifCaregiver" checked>
+                <span><strong>Caregiver Verification Digests:</strong> Notify Sarah Jenkins when new memories are submitted for review.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. Caregiver Permissions & Access Authorization (Section 3 Security) -->
+          <div class="card" id="caregiver-permissions-section">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Authorized Caregivers &amp; Access Permissions
+              </h3>
+            </div>
+            <div class="card-body">
+              <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-4);">
+                Caregivers can only view your memory space, verify memories, and review assistance encounters when you have explicitly authorized them. You can revoke access at any time.
+              </p>
+
+              <div class="flex gap-2" style="margin-bottom: var(--space-4); max-width: 520px;">
+                <input type="email" id="newCaregiverEmailInput" class="form-input" placeholder="Enter caregiver email to authorize...">
+                <button type="button" class="btn btn-primary btn-sm" onclick="handleAuthorizeCaregiver()">Grant Access</button>
+              </div>
+
+              <div class="data-table-wrap" style="border: 1px solid var(--border-color); border-radius: 4px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Caregiver</th>
+                      <th>Email</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="authorizedCaregiversTable">
+                    <tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 12px;">Loading caregivers...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Privacy Controls & Data Management -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Privacy Controls &amp; Data Deletion
+              </h3>
+            </div>
+            <div class="card-body">
+              <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-bottom: var(--space-4);">
+                Your personal memories, recognized contacts, and domestic belongings are stored securely in your persistent SQLite memory engine with strict role-based access controls and parameterization. You maintain full ownership and can export or permanently erase your records at any time.
+              </p>
+              <div class="flex items-center gap-3 flex-wrap">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="exportDataJson()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export Memory Space (JSON)</span>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="confirmResetDemo()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  <span>Delete Account &amp; Erase Data</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Account Management -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                Session &amp; Account
+              </h3>
+            </div>
+            <div class="card-body flex items-center justify-between">
+              <div>
+                <h4 style="font-size: var(--font-size-sm); font-weight: 600;">Sign out of current memory session</h4>
+                <p style="font-size: var(--font-size-xs); color: var(--text-secondary);">Preserves local demonstration records for next session.</p>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="handleLogout()">Sign Out</button>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Load saved preferences into UI
+      const currentFontSize = localStorage.getItem("masthishq_pref_fontsize") || "normal";
+      const currentContrast = localStorage.getItem("masthishq_pref_contrast") === "true";
+
+      const fsSelect = document.getElementById("fontSizeSetting");
+      if (fsSelect) fsSelect.value = currentFontSize;
+
+      const hcCheck = document.getElementById("highContrastSetting");
+      if (hcCheck) hcCheck.checked = currentContrast;
+
+      try {
+        const res = await Api.settings.get();
+        if (res && res.data) {
+          const user = res.data.user;
+          const profile = res.data.profile;
+
+          if (user) {
+            document.getElementById("settingName").value = user.name;
+            document.getElementById("settingRole").value = user.role === 'caregiver' ? 'Caregiver Portal' : 'Patient (Memory Space)';
+            if (user.role === 'caregiver') {
+              const caregiverSec = document.getElementById("caregiver-permissions-section");
+              if (caregiverSec) caregiverSec.style.display = "none";
+            } else {
+              loadAuthorizedCaregivers();
+            }
+          }
+
+          if (profile) {
+            if (profile.emergency_contact) document.getElementById("settingEmergency").value = profile.emergency_contact;
+            if (profile.attending_physician) document.getElementById("settingPhysician").value = profile.attending_physician;
+            if (profile.preferred_language) document.getElementById("langSetting").value = profile.preferred_language;
+          }
+        }
+      } catch (err) {
+        console.warn("Could not fetch remote settings, using local preferences:", err.message);
+      }
+    });
+
+    function previewFontSize(val) {
+      localStorage.setItem("masthishq_pref_fontsize", val);
+      applyAccessibilityPreferences();
+      showToast(`Font scaling set to: ${val}`, "info");
+    }
+
+    function previewHighContrast(enabled) {
+      localStorage.setItem("masthishq_pref_contrast", enabled);
+      applyAccessibilityPreferences();
+      showToast(`High contrast mode ${enabled ? "enabled" : "disabled"}`, "info");
+    }
+
+    async function saveAllPreferences() {
+      const name = document.getElementById("settingName").value.trim();
+      const emergency = document.getElementById("settingEmergency").value.trim();
+      const physician = document.getElementById("settingPhysician").value.trim();
+      const lang = document.getElementById("langSetting").value;
+      const speed = document.getElementById("voiceSpeedSetting").value;
+      const currentFontSize = localStorage.getItem("masthishq_pref_fontsize") || "normal";
+      const currentContrast = localStorage.getItem("masthishq_pref_contrast") === "true";
+
+      try {
+        await Api.settings.update({
+          name,
+          emergency_contact: emergency,
+          attending_physician: physician,
+          preferred_language: lang,
+          assistance_preferences: {
+            preferred_level: 3,
+            voice_speed: speed,
+            font_size: currentFontSize,
+            high_contrast: currentContrast
+          }
+        });
+
+        showToast("Settings synchronized with database", "success");
+      } catch (err) {
+        showToast(err.message || "Failed to update settings", "danger");
+      }
+    }
+
+    async function loadAuthorizedCaregivers() {
+      const tbody = document.getElementById("authorizedCaregiversTable");
+      if (!tbody) return;
+      try {
+        const res = await Api.settings.getCaregivers();
+        const list = (res && res.data) ? res.data : [];
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 14px;">No caregivers authorized yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(c => `
+          <tr>
+            <td style="font-weight: 500;">${escapeHtml(c.name)}</td>
+            <td style="color: var(--text-secondary);">${escapeHtml(c.email)}</td>
+            <td><span class="badge badge-success" style="font-size: 11px;">Active</span></td>
+            <td>
+              <button class="btn btn-outline btn-xs" onclick="handleRevokeCaregiver(${c.id}, '${escapeHtml(c.name)}')">Revoke</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--color-danger); padding: 14px;">Failed to load caregivers.</td></tr>';
+      }
+    }
+
+    async function handleAuthorizeCaregiver() {
+      const input = document.getElementById("newCaregiverEmailInput");
+      const email = input ? input.value.trim() : "";
+      if (!email) {
+        showToast("Please enter a valid caregiver email address", "warning");
+        return;
+      }
+      try {
+        const res = await Api.settings.authorizeCaregiver(email);
+        showToast(res.message || "Caregiver authorized successfully", "success");
+        if (input) input.value = "";
+        loadAuthorizedCaregivers();
+      } catch (err) {
+        showToast(err.message || "Failed to authorize caregiver", "danger");
+      }
+    }
+
+    function handleRevokeCaregiver(caregiverId, caregiverName) {
+      confirmAction({
+        title: "Revoke Caregiver Access?",
+        message: `Are you sure you want to revoke access for ${caregiverName || 'this caregiver'}? They will no longer be able to view your personal memories or history.`,
+        confirmText: "Revoke Access",
+        isDanger: true,
+        onConfirm: async () => {
+          try {
+            await Api.settings.revokeCaregiver(caregiverId);
+            showToast("Caregiver access revoked successfully", "info");
+            loadAuthorizedCaregivers();
+          } catch (err) {
+            showToast(err.message || "Failed to revoke caregiver", "danger");
+          }
+        }
+      });
+    }
+
+    function exportDataJson() {
+      const exportPayload = {
+        patient: DB.get("patient"),
+        memories: DB.get("memories"),
+        people: DB.get("people"),
+        objects: DB.get("objects"),
+        reminders: DB.get("reminders"),
+        exportedAt: new Date().toISOString()
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportPayload, null, 2));
+      const downloadAnchor = document.createElement("a");
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `masthishq_memory_export_${Date.now()}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+
+      showToast("Memory Space exported to JSON successfully", "success");
+    }
+
+    function confirmResetDemo() {
+      confirmAction({
+        title: "Delete All Account Data?",
+        message: "This permanently deletes all your personal memories, recognized contacts, and tracked items under GDPR/health privacy compliance.",
+        confirmText: "Delete My Data",
+        isDanger: true,
+        onConfirm: async () => {
+          try {
+            await Api.settings.deleteData();
+            Api.logout();
+          } catch (err) {
+            DB.reset();
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

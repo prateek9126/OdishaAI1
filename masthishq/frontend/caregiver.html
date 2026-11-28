@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caregiver Dashboard — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Caregiver Specific Sidebar -->
+    <aside class="app-sidebar" aria-label="Caregiver Portal Sidebar">
+      <div class="sidebar-header">
+        <a href="caregiver.html" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span>Masthishq</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Caregiver Portal</span>
+        <a href="caregiver.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#patient-profile" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Patient Profile</span>
+        </a>
+        <a href="memories.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Memories</span>
+        </a>
+        <a href="people.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>People</span>
+        </a>
+        <a href="family-tree.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0l-7 4m7-4l7 4"/></svg>
+          <span>Family Memory Tree</span>
+        </a>
+        <a href="#patterns" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Assistance Patterns</span>
+        </a>
+        <a href="#reminders" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span>Reminders</span>
+        </a>
+        <a href="#verification" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Verification Queue</span>
+        </a>
+        <a href="demo.html" class="sidebar-link" style="border-left: 2px solid var(--color-accent);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span style="font-weight: 600;">Hackathon Demo</span>
+        </a>
+        <a href="onboarding.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Getting Started</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label">View Mode</div>
+          <a href="dashboard.html" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 11px;">
+            &larr; Switch to Patient View
+          </a>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="avatar-placeholder avatar-sm">SJ</div>
+          <div class="user-profile-info">
+            <div class="user-name">Sarah Jenkins</div>
+            <div class="user-role-label">Primary Caregiver</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="header-title-wrap">
+            <h1 class="header-page-title">Caregiver Oversight Portal</h1>
+            <span class="header-page-subtitle">Assisting Eleanor Vance • Verified Memory &amp; Routine Monitoring</span>
+          </div>
+        </div>
+
+        <div class="header-right" style="display: flex; gap: 8px; align-items: center;">
+          <!-- Text Sizing -->
+          <div style="display: flex; gap: 2px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 4px;">
+            <button class="btn-text" onclick="setQuickFontSize('normal')" style="padding: 2px 6px; font-size: 11px; font-weight: 600;" title="Normal font size">A</button>
+            <button class="btn-text" onclick="setQuickFontSize('large')" style="padding: 2px 6px; font-size: 13px; font-weight: 600;" title="Large font size">A+</button>
+            <button class="btn-text" onclick="setQuickFontSize('xlarge')" style="padding: 2px 6px; font-size: 15px; font-weight: 600;" title="Extra large font size">A++</button>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="header-lang-switcher" style="display: flex; gap: 4px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 6px;">
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Lang:</span>
+            <button class="btn-text" onclick="I18n.switchLanguage('en')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">EN</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('hi')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">HI</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('or')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">OR</button>
+          </div>
+
+          <div class="header-date-badge">
+            <span id="currentDateDisplay">Tuesday, November 18, 2026</span>
+          </div>
+          <a href="dashboard.html" class="btn btn-outline btn-sm">Patient Mode</a>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Patient Overview Card -->
+        <div class="patient-profile-summary" id="patient-profile">
+          <div class="patient-profile-left">
+            <div class="avatar-placeholder avatar-lg">EV</div>
+            <div>
+              <h2 id="cgPatientName" style="font-size: var(--font-size-lg); font-weight: 600;">Eleanor Vance, Age 74</h2>
+              <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: 2px;">
+                Primary Physician: Dr. Robert Hayes (Neurologist) • Home: 42 Maplewood Ave, Apt 3B
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="badge badge-verified">
+              <span class="badge-dot"></span> <span id="cgLastActive">Active 12 minutes ago</span>
+            </span>
+            <span class="badge badge-neutral">Device Online</span>
+          </div>
+        </div>
+
+        <!-- Patient Personalization & Assistance Configuration (Section 6C) -->
+        <div class="card" id="patient-personalization" style="margin-bottom: var(--space-6);">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Patient Personalization &amp; Cognitive Preferences
+            </h3>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveCaregiverPersonalization()">Save Configuration</button>
+          </div>
+          <div class="card-body">
+            <div class="grid grid-3 gap-4">
+              <div>
+                <label class="form-label" style="font-weight: 600;">Assistance Mode (Phase 8)</label>
+                <select id="cgPrefAssistanceMode" class="form-select">
+                  <option value="simple">Simple (Brief, direct answers)</option>
+                  <option value="contextual" selected>Contextual (Grounded with memories)</option>
+                  <option value="detailed">Detailed (Evidence &amp; citations)</option>
+                </select>
+                <p class="form-help">Selects depth of conversational AI explanations.</p>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-weight: 600;">Assistance Level</label>
+                <select id="cgPrefLevel" class="form-select">
+                  <option value="1">Level 1: Subtle Orientation</option>
+                  <option value="2">Level 2: Relational Anchor</option>
+                  <option value="3" selected>Level 3: Explicit Identification</option>
+                </select>
+                <p class="form-help">Adjusts progressive hint scaffolding.</p>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-weight: 600;">Preferred Language</label>
+                <select id="cgPrefLang" class="form-select">
+                  <option value="en" selected>English</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                  <option value="or">ଓଡ଼ିଆ (Odia)</option>
+                </select>
+                <p class="form-help">System voice &amp; conversational language.</p>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-weight: 600;">Response Length</label>
+                <select id="cgPrefResponseLength" class="form-select">
+                  <option value="short">Short (1-2 sentences)</option>
+                  <option value="standard" selected>Standard (Focused paragraph)</option>
+                  <option value="detailed">Detailed (Full contextual detail)</option>
+                </select>
+                <p class="form-help">Length of generated assistant replies.</p>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-weight: 600;">Voice Assistant Speed</label>
+                <select id="cgPrefVoiceSpeed" class="form-select">
+                  <option value="normal" selected>Normal Conversational (1.0x)</option>
+                  <option value="slow">Gentle &amp; Slow (0.8x)</option>
+                </select>
+                <p class="form-help">Cadence for text-to-speech memory playback.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 7: Caregiver Operational Insights Hub -->
+        <div class="card" id="caregiver-insights" style="margin-bottom: var(--space-6); border-top: 3px solid #2563EB;">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              Caregiver Operational Insights &amp; Habitual Intelligence
+            </h3>
+            <span class="badge badge-neutral" style="font-size: 11px;">Factual Metrics</span>
+          </div>
+          <div class="card-body">
+            <div class="grid grid-3 gap-4" id="caregiverInsightsCards">
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px;">
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Top Inquired Category</div>
+                <div id="insightTopCategory" style="font-size: var(--font-size-md); font-weight: 600; color: var(--text-primary); margin-top: 4px;">Loading...</div>
+                <div id="insightCategoryDetails" style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Analyzing past 14 days</div>
+              </div>
+
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px;">
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Habitual Belongings</div>
+                <div id="insightFrequentObjects" style="font-size: var(--font-size-md); font-weight: 600; color: var(--text-primary); margin-top: 4px;">Loading...</div>
+                <div id="insightObjectsDetails" style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Tracked household habits</div>
+              </div>
+
+              <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 12px;">
+                <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600;">Pending Memory Uncertainties</div>
+                <div id="insightUncertaintyCount" style="font-size: var(--font-size-md); font-weight: 600; color: var(--status-pending-text); margin-top: 4px;">Loading...</div>
+                <div id="insightUncertaintyDetails" style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Ambiguities awaiting resolution</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Memory Verification Section (Section 6A) -->
+        <div class="card" id="verification" style="margin-bottom: var(--space-6);">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Pending Memory Verifications
+            </h3>
+            <span class="badge badge-pending" id="pendingCountBadge">Loading...</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="data-table-wrap" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Memory Item</th>
+                    <th>Category</th>
+                    <th>Source Evidence</th>
+                    <th>Recorded Date</th>
+                    <th>Caregiver Action</th>
+                  </tr>
+                </thead>
+                <tbody id="pendingVerificationsTable">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 7: Uncertainty & Ambiguity Review Queue -->
+        <div class="card" id="uncertainty-queue" style="margin-bottom: var(--space-6);">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Uncertainty &amp; Ambiguity Review Queue
+            </h3>
+            <span class="badge badge-pending" id="uncertaintyQueueBadge">0 Pending</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="alert alert-info" style="margin: 12px 16px; background-color: #FFFBEB; border: 1px solid #FDE68A; font-size: 11px; color: #92400E;">
+              <strong>Ambiguity &amp; Gap Review:</strong> When Eleanor's inquiries match multiple individuals or unverified records, Masthishq logs them here for caregiver review rather than fabricating answers.
+            </div>
+            <div class="data-table-wrap" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Issue Type</th>
+                    <th>Inquiry / Context</th>
+                    <th>Details</th>
+                    <th>Logged At</th>
+                    <th>Caregiver Action</th>
+                  </tr>
+                </thead>
+                <tbody id="uncertaintyQueueTableBody">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase 8: Memory Conflicts & Contradictions Review Queue -->
+        <div class="card" id="memory-conflicts-section" style="margin-bottom: var(--space-6); border-top: 3px solid #DC2626;">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              Memory Conflicts &amp; Contradiction Resolution (Phase 8)
+            </h3>
+            <span class="badge badge-error" id="memoryConflictsBadge">Scanning...</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="alert" style="margin: 12px 16px; background-color: #FEF2F2; border: 1px solid #FECACA; font-size: 11px; color: #991B1B;">
+              <strong>Strict Evidence Integrity:</strong> Masthishq never automatically overwrites verified memories or invents missing details. When records show differing dates or duplicate events, caregivers must confirm the authoritative truth.
+            </div>
+            <div class="data-table-wrap" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Event / Memory</th>
+                    <th>Conflict Type</th>
+                    <th>Recorded Evidence</th>
+                    <th>Status</th>
+                    <th>Caregiver Action</th>
+                  </tr>
+                </thead>
+                <tbody id="memoryConflictsTableBody">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Knowledge Graph Integrity & Duplicate Resolution Section -->
+        <div class="card" id="graph-duplicates" style="margin-bottom: var(--space-6);">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Knowledge Graph Integrity &amp; Duplicate Entity Resolution
+            </h3>
+            <span class="badge badge-neutral" id="duplicatesCountBadge">Scanning...</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="data-table-wrap" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Entity Type</th>
+                    <th>Primary Candidate</th>
+                    <th>Duplicate Candidate</th>
+                    <th>Detection Reason</th>
+                    <th>Caregiver Resolution</th>
+                  </tr>
+                </thead>
+                <tbody id="duplicatesTableBody">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personalized Daily Routine Management (Phase 6 Engine) -->
+        <div class="card" id="routine-management" style="margin-bottom: var(--space-6);">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              Personalized Daily Routine Engine
+            </h3>
+            <div class="flex items-center gap-2">
+              <span class="badge badge-blue" id="routinesCountBadge">Loading...</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openAddRoutineModal()">
+                + Add Routine
+              </button>
+            </div>
+          </div>
+          <div class="card-body" style="padding-bottom: 0;">
+            <div class="alert alert-info" style="margin-bottom: var(--space-4); background-color: #F8FAFC; border: 1px solid #E2E8F0; font-size: 11px; color: #475569;">
+              <strong>Informational Care Routine:</strong> Schedules are coordinated with Eleanor's care plan. Routine cues provide timely orientation and do not prescribe, adjust, or recommend medical dosages.
+            </div>
+            <div class="data-table-wrap" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Routine Description</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Caregiver Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="caregiverRoutinesTableBody">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Grid for Patterns and Activity -->
+        <div class="dashboard-grid" style="margin-top: 0;">
+          <!-- Left Column: Assistance Patterns & Recent Logs -->
+          <div class="dashboard-main-col">
+            <!-- Recurring Assistance Patterns -->
+            <div class="card" id="patterns">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  Recurring Assistance Requests (Past 7 Days)
+                </h3>
+                <span class="badge badge-neutral">Factual Observational Log</span>
+              </div>
+              <div class="card-body">
+                <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-4);">
+                  Frequency patterns derived from Eleanor's direct queries. No speculative clinical scores or diagnoses are computed.
+                </p>
+                <div id="cgPatternsContainer">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Assistance Interactions -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  Recent Assistance Interactions
+                </h3>
+                <span class="badge badge-neutral">Real-time Logs</span>
+              </div>
+              <div class="card-body">
+                <div class="card-list" id="cgAssistanceLogsList">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Reminders & Quick Actions -->
+          <div class="dashboard-side-col">
+            <!-- Upcoming Reminders -->
+            <div class="card" id="reminders">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+                  Care Routine Schedule
+                </h3>
+                <span class="badge badge-blue">Synchronized</span>
+              </div>
+              <div class="card-body">
+                <div class="card-list" id="cgRemindersList">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Management Tools -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  Caregiver Actions
+                </h3>
+              </div>
+              <div class="card-body flex flex-col gap-2">
+                <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="openUploadPhotoModal()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  <span>Upload Photograph Memory</span>
+                </button>
+                <a href="memories.html" class="btn btn-secondary btn-sm" style="justify-content: flex-start;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Submit Verified Memory for Eleanor</span>
+                </a>
+                <a href="people.html" class="btn btn-secondary btn-sm" style="justify-content: flex-start;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                  <span>Add Visiting Care Provider</span>
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" style="justify-content: flex-start;" onclick="showToast('Exporting Eleanor Vance memory audit log (CSV/PDF)...', 'info')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export Care Log for Dr. Hayes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caregiver Memory Contributions & Audit History (Phase 6 Collaboration System) -->
+        <div class="card" id="caregiver-contributions" style="margin-top: var(--space-6); margin-bottom: var(--space-6);">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Caregiver Memory Contributions &amp; Verification Audit Trail
+            </h3>
+            <span class="badge badge-neutral" id="contributionsCountBadge">Synced</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="data-table-wrap" style="border: none; border-radius: 0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Item / Memory Title</th>
+                    <th>Type / Category</th>
+                    <th>Contributor / Role</th>
+                    <th>Verification Audit</th>
+                    <th>Recorded Date</th>
+                  </tr>
+                </thead>
+                <tbody id="contributionsAuditTableBody">
+                  <!-- Rendered dynamically by caregiver.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Upload Photograph Memory Modal (Phase 3 Multimodal) -->
+  <div class="modal-overlay" id="uploadPhotoModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Upload Photograph Memory</h3>
+        <button class="btn-icon" onclick="closeModal('uploadPhotoModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="uploadPhotoForm" novalidate>
+        <div class="modal-body">
+          <div class="alert alert-info" style="margin-bottom: var(--space-4); background-color: #F0F7FF; border: 1px solid #BFDBFE; font-size: 12px; color: #1E3A8A;">
+            <strong>Multimodal AI Processing:</strong> Uploaded photographs are analyzed by Google Gemini Vision to extract visual context. The memory is stored with status <strong>Unverified (Pending Review)</strong> until verified by a caregiver.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Photograph File <span class="form-required">*</span></label>
+            <div id="photoDropArea" style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 20px; text-align: center; cursor: pointer; background: var(--bg-light);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" style="margin: 0 auto 8px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <div style="font-size: var(--font-size-sm); font-weight: 500; color: var(--text-primary);">Click to select or drag &amp; drop family photograph</div>
+              <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">PNG, JPG, WebP supported</div>
+              <input type="file" id="photoFileInput" accept="image/*" style="display: none;">
+            </div>
+            <div id="photoPreviewContainer" style="display: none; margin-top: 10px; text-align: center;">
+              <img id="photoPreviewImg" style="max-height: 180px; max-width: 100%; border-radius: 6px; border: 1px solid var(--border-color); object-fit: contain;">
+              <div style="margin-top: 6px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="changePhotoBtn">Change Image</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photoTitleInput">Memory Title <span class="form-required">*</span></label>
+            <input type="text" id="photoTitleInput" class="form-input" placeholder="e.g. Leo's Elementary School Graduation" required>
+            <span class="form-error-msg">Please enter a title</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="photoCategoryInput">Category <span class="form-required">*</span></label>
+              <select id="photoCategoryInput" class="form-select" required>
+                <option value="Family">Family</option>
+                <option value="Events">Events</option>
+                <option value="Places">Places</option>
+                <option value="Personal Experiences">Personal Experiences</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="photoDateInput">Approximate Date</label>
+              <input type="date" id="photoDateInput" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photoDescInput">Description / Known Context</label>
+            <textarea id="photoDescInput" class="form-textarea" placeholder="Add verified details regarding this photograph..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photoPeopleInput">Recognized / Pictured People (comma-separated)</label>
+            <input type="text" id="photoPeopleInput" class="form-input" placeholder="e.g. Eleanor Vance, Leo Jenkins">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('uploadPhotoModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitPhotoUploadBtn">Upload &amp; Analyze</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Memory Review & Correction Modal (Section 6A) -->
+  <div class="modal-overlay" id="caregiverCorrectionModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Review, Correct &amp; Verify Memory</h3>
+        <button class="btn-icon" onclick="closeModal('caregiverCorrectionModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="caregiverCorrectionForm" novalidate onsubmit="handleSaveCaregiverCorrection(event)">
+        <div class="modal-body">
+          <input type="hidden" id="correctionMemoryId">
+          <div class="form-group">
+            <label class="form-label" for="correctionTitleInput">Memory Title <span class="form-required">*</span></label>
+            <input type="text" id="correctionTitleInput" class="form-input" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="correctionCategoryInput">Category</label>
+              <select id="correctionCategoryInput" class="form-select">
+                <option value="Family">Family</option>
+                <option value="Events">Events</option>
+                <option value="Places">Places</option>
+                <option value="Personal Experiences">Personal Experiences</option>
+                <option value="Childhood">Childhood</option>
+                <option value="Important Events">Important Events</option>
+                <option value="Friends">Friends</option>
+                <option value="Travel">Travel</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="correctionDateInput">Correct Event Date</label>
+              <input type="date" id="correctionDateInput" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="correctionDescInput">Description / Autobiographical Narrative</label>
+            <textarea id="correctionDescInput" class="form-textarea" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="correctionStatusInput">Verification Status</label>
+            <select id="correctionStatusInput" class="form-select">
+              <option value="caregiver_verified">Caregiver Verified (High Confidence)</option>
+              <option value="evidence_supported">Evidence Supported (Photographic/Documentary Evidence)</option>
+              <option value="needs_review">Needs Review (Flagged for family clarification)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="correctionNoteInput">Caregiver Verification Note / Evidence Audit</label>
+            <input type="text" id="correctionNoteInput" class="form-input" placeholder="e.g. Confirmed with family photos; event took place in Carmel, 1995.">
+            <p class="form-help">This note is recorded in the permanent audit trail to ground future AI queries.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('caregiverCorrectionModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Verify Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Daily Routine Modal (Phase 6 Daily Routine Engine) -->
+  <div class="modal-overlay" id="addRoutineModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Add Daily Routine</h3>
+        <button class="btn-icon" onclick="closeModal('addRoutineModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="addRoutineForm" novalidate onsubmit="handleSaveNewRoutine(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="routineTitleInput">Routine Name <span class="form-required">*</span></label>
+            <input type="text" id="routineTitleInput" class="form-input" placeholder="e.g. Afternoon Porch Walk & Fresh Air" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="routineCategoryInput">Category <span class="form-required">*</span></label>
+              <select id="routineCategoryInput" class="form-select" required>
+                <option value="medication">Medication Regimen</option>
+                <option value="morning">Morning Routine</option>
+                <option value="meal">Meal / Nutrition</option>
+                <option value="activity" selected>Cognitive / Physical Activity</option>
+                <option value="evening">Evening Routine</option>
+                <option value="appointment">Appointment</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="routineTimeInput">Scheduled Time <span class="form-required">*</span></label>
+              <input type="time" id="routineTimeInput" class="form-input" value="10:00" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="routineDescInput">Guidance / Description</label>
+            <textarea id="routineDescInput" class="form-textarea" rows="2" placeholder="e.g. 15-minute gentle stroll outside; wear comfortable walking shoes."></textarea>
+            <p class="form-help">Non-prescriptive routine cue for Eleanor's daily checklist and voice reminders.</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('addRoutineModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Routine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Phase 7: Resolve Uncertainty Modal -->
+  <div class="modal-overlay" id="resolveUncertaintyModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Resolve Ambiguity / Record Gap</h3>
+        <button class="btn-icon" onclick="closeModal('resolveUncertaintyModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="resolveUncertaintyForm">
+        <div class="modal-body">
+          <div style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: 12px;" id="resolveUncertaintyPrompt"></div>
+          <div class="form-group">
+            <label class="form-label" for="resolveNotesInput">Caregiver Verification Notes <span class="form-required">*</span></label>
+            <textarea id="resolveNotesInput" class="form-textarea" rows="3" placeholder="e.g. Eleanor was inquiring about her grandson Rahul Vance (not Rahul Sharma). Verified by daughter Sarah." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('resolveUncertaintyModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Mark Resolved</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/caregiver.js"></script>
+</body>
+</html>

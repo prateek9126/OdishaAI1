@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Memories — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" aria-label="Application Sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span>Masthishq</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Navigation</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="assistant.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Assistant</span>
+        </a>
+        <a href="memories.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>My Memories</span>
+        </a>
+        <a href="people.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>People</span>
+        </a>
+        <a href="family-tree.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0l-7 4m7-4l7 4"/></svg>
+          <span>Family Memory Tree</span>
+        </a>
+        <a href="objects.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Objects</span>
+        </a>
+        <a href="timeline.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span data-i18n="nav.timeline">Memory Timeline</span>
+        </a>
+        <a href="demo.html" class="sidebar-link" style="border-left: 2px solid var(--color-accent);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="nav.demo" style="font-weight: 600;">Hackathon Demo</span>
+        </a>
+        <a href="onboarding.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-i18n="nav.onboarding">Getting Started</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label">View Mode</div>
+          <a href="caregiver.html" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 11px;">
+            Switch to Caregiver View &rarr;
+          </a>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="avatar-placeholder avatar-sm">EV</div>
+          <div class="user-profile-info">
+            <div class="user-name">Eleanor Vance</div>
+            <div class="user-role-label">Patient Memory Space</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="header-title-wrap">
+            <h1 class="header-page-title">Personal Memories</h1>
+            <span class="header-page-subtitle">Verified autobiographical facts &amp; life continuity records</span>
+          </div>
+        </div>
+
+        <div class="header-right" style="display: flex; gap: var(--space-2);">
+          <button class="btn btn-secondary" onclick="openUploadPhotoModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Upload Photo</span>
+          </button>
+          <button class="btn btn-primary" onclick="openAddMemoryModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Memory</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Memory Collections Tabs (Section 4C) -->
+        <div class="tabs-nav" style="overflow-x: auto; white-space: nowrap;">
+          <button type="button" class="tab-btn category-tab-btn active" data-category="all">All Collections</button>
+          <button type="button" class="tab-btn category-tab-btn" data-category="Family">Family</button>
+          <button type="button" class="tab-btn category-tab-btn" data-category="Childhood">Childhood</button>
+          <button type="button" class="tab-btn category-tab-btn" data-category="Important Events">Important Events</button>
+          <button type="button" class="tab-btn category-tab-btn" data-category="Friends">Friends</button>
+          <button type="button" class="tab-btn category-tab-btn" data-category="Travel">Travel</button>
+          <button type="button" class="tab-btn category-tab-btn" data-category="Personal Experiences">Personal Experiences</button>
+        </div>
+
+        <!-- Filter & Search Discovery Controls Bar (Section 4A) -->
+        <div class="filter-bar" style="flex-wrap: wrap; gap: 8px;">
+          <div class="search-input-wrap" style="flex: 2; min-width: 220px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="memorySearchInput" class="form-input" placeholder="Search by event, location, person, or date...">
+          </div>
+
+          <div class="filter-controls" style="flex: 3; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <!-- Person Filter (Section 4A) -->
+            <select id="personFilterSelect" class="filter-select" aria-label="Filter by person" style="max-width: 160px;">
+              <option value="all">Person: All</option>
+            </select>
+
+            <!-- Status Filter -->
+            <select id="statusFilterSelect" class="filter-select" aria-label="Filter by verification status" style="max-width: 160px;">
+              <option value="all">Status: All</option>
+              <option value="verified">Verified Only</option>
+              <option value="pending">Pending Review Only</option>
+            </select>
+
+            <!-- Photos Only Toggle (Section 4A) -->
+            <label class="flex items-center gap-1" style="font-size: var(--font-size-xs); cursor: pointer; color: var(--text-secondary); user-select: none;">
+              <input type="checkbox" id="photoOnlyFilter">
+              <span>Photos Only</span>
+            </label>
+
+            <span class="badge badge-neutral" id="memoryTotalCount">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Memories Grid Container -->
+        <div class="memories-card-grid" id="memoriesGrid">
+          <!-- Rendered dynamically by memories.js -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Memory Modal -->
+  <div class="modal-overlay" id="memoryModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="memoryModalTitle">Add New Memory</h3>
+        <button class="btn-icon" onclick="closeModal('memoryModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="memoryForm" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="memoryTitleInput">Memory Title <span class="form-required">*</span></label>
+            <input type="text" id="memoryTitleInput" class="form-input" placeholder="e.g. Grandson Leo's 9th Birthday Party" required>
+            <span class="form-error-msg">Please enter a title for the memory</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="memoryCategoryInput">Category <span class="form-required">*</span></label>
+              <select id="memoryCategoryInput" class="form-select" required>
+                <option value="Family">Family</option>
+                <option value="Events">Events</option>
+                <option value="Places">Places</option>
+                <option value="Personal Experiences">Personal Experiences</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="memoryDateInput">Date <span class="form-required">*</span></label>
+              <input type="date" id="memoryDateInput" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="memorySnippetInput">Memory Description <span class="form-required">*</span></label>
+            <textarea id="memorySnippetInput" class="form-textarea" placeholder="Describe the memory with key details (who was there, what occurred, key feelings)..." required></textarea>
+            <span class="form-error-msg">Please provide a memory description</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="memoryPeopleInput">Associated People (comma-separated)</label>
+            <input type="text" id="memoryPeopleInput" class="form-input" placeholder="e.g. Sarah Jenkins, Leo Jenkins">
+            <span class="form-helper">Links this memory to recognized people profiles in your graph</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="memorySourceInput">Source Label</label>
+              <input type="text" id="memorySourceInput" class="form-input" placeholder="e.g. Photo Album Scan, Caregiver Note">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="memoryEvidenceInput">Supporting Evidence Note</label>
+              <input type="text" id="memoryEvidenceInput" class="form-input" placeholder="e.g. Calendar event &amp; digital photo metadata">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('memoryModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Memory Details Modal (Section 4B & 4D) -->
+  <div class="modal-overlay" id="memoryDetailModal">
+    <div class="modal-box modal-lg" style="max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="detailTitle">Memory Details</h3>
+        <button class="btn-icon" onclick="closeModal('memoryDetailModal')" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Optional Image Container -->
+        <div id="detailPhotoContainer" style="display: none; margin-bottom: var(--space-4); text-align: center;">
+          <img id="detailPhotoImg" src="" alt="Memory photograph" style="max-height: 240px; max-width: 100%; border-radius: 6px; border: 1px solid var(--border-color); object-fit: contain;">
+        </div>
+
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-4);">
+          <div class="flex items-center gap-2">
+            <span class="badge badge-neutral" id="detailCategory">Category</span>
+            <span id="detailStatus" class="badge">Status</span>
+          </div>
+          <span style="font-size: var(--font-size-xs); color: var(--text-muted);" id="detailDate">Date</span>
+        </div>
+
+        <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4);">
+          <p id="detailSnippet" style="color: var(--text-primary); line-height: 1.6; margin: 0;"></p>
+          <div class="flex items-center justify-between" style="margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 8px;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPlayMemoryAudio" style="font-size: 11px; padding: 3px 10px; gap: 5px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span id="btnPlayMemoryAudioText">Listen to Memory</span>
+            </button>
+            <span style="font-size: 11px; color: var(--text-muted);">Personalized Voice Playback</span>
+          </div>
+        </div>
+
+        <!-- Memory Source Explorer (Section 4D) -->
+        <div class="card" style="background: #F8FAFC; border: 1px solid #E2E8F0; margin-bottom: var(--space-4);">
+          <div class="card-body" style="padding: 12px 16px;">
+            <div style="font-size: var(--font-size-xs); font-weight: 600; color: #1E293B; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
+              Memory Source Explorer
+            </div>
+            <div class="grid grid-2 gap-2" style="font-size: var(--font-size-xs);">
+              <div>
+                <span style="color: var(--text-muted);">Source Type:</span>
+                <span id="detailSourceType" style="font-weight: 500; color: var(--text-primary); margin-left: 4px;"></span>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">Recorded Reference:</span>
+                <span id="detailSource" style="font-weight: 500; color: var(--text-primary); margin-left: 4px;"></span>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">Verification Status:</span>
+                <span id="detailVerificationAudit" style="font-weight: 500; color: #15803D; margin-left: 4px;"></span>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">Integrity Assurance:</span>
+                <span style="color: var(--text-primary); margin-left: 4px;">Non-Generative Factual Truth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-3); font-size: var(--font-size-sm); margin-bottom: var(--space-4);">
+          <div>
+            <strong>Associated People:</strong>
+            <div id="detailPeopleTags" class="flex gap-2" style="margin-top: 4px; flex-wrap: wrap;"></div>
+          </div>
+        </div>
+
+        <!-- Connected & Related Memories (Section 4B) -->
+        <div style="border-top: 1px solid var(--border-color); padding-top: var(--space-4);">
+          <h4 style="font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 8px;">
+            Connected &amp; Related Memories
+          </h4>
+          <div id="detailRelatedMemories" class="flex flex-col gap-2">
+            <p style="font-size: var(--font-size-xs); color: var(--text-muted);">Loading related memories...</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('memoryDetailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Photograph Memory Modal (Phase 3 Multimodal) -->
+  <div class="modal-overlay" id="uploadPhotoModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Upload Photograph Memory</h3>
+        <button class="btn-icon" onclick="closeModal('uploadPhotoModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="uploadPhotoForm" novalidate>
+        <div class="modal-body">
+          <div class="alert alert-info" style="margin-bottom: var(--space-4); background-color: #F0F7FF; border: 1px solid #BFDBFE; font-size: 12px; color: #1E3A8A;">
+            <strong>Multimodal AI Processing:</strong> Uploaded photographs are analyzed by Google Gemini Vision to extract visual setting and objects. To protect autobiographical accuracy, the new record will be marked <strong>Unverified (Pending Review)</strong> until confirmed by a caregiver.
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Photograph File <span class="form-required">*</span></label>
+            <div id="photoDropArea" style="border: 2px dashed var(--border-color); border-radius: var(--radius-md); padding: 20px; text-align: center; cursor: pointer; background: var(--bg-light);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" style="margin: 0 auto 8px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <div style="font-size: var(--font-size-sm); font-weight: 500; color: var(--text-primary);">Click to select or drag &amp; drop family photograph</div>
+              <div style="font-size: var(--font-size-xs); color: var(--text-muted); margin-top: 4px;">PNG, JPG, WebP supported</div>
+              <input type="file" id="photoFileInput" accept="image/*" style="display: none;">
+            </div>
+            <div id="photoPreviewContainer" style="display: none; margin-top: 10px; text-align: center;">
+              <img id="photoPreviewImg" style="max-height: 180px; max-width: 100%; border-radius: 6px; border: 1px solid var(--border-color); object-fit: contain;">
+              <div style="margin-top: 6px;">
+                <button type="button" class="btn btn-secondary btn-sm" id="changePhotoBtn">Change Image</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photoTitleInput">Memory Title <span class="form-required">*</span></label>
+            <input type="text" id="photoTitleInput" class="form-input" placeholder="e.g. Afternoon Tea on the Sun Porch" required>
+            <span class="form-error-msg">Please enter a title</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="photoCategoryInput">Category <span class="form-required">*</span></label>
+              <select id="photoCategoryInput" class="form-select" required>
+                <option value="Family">Family</option>
+                <option value="Events">Events</option>
+                <option value="Places">Places</option>
+                <option value="Personal Experiences">Personal Experiences</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="photoDateInput">Approximate Date</label>
+              <input type="date" id="photoDateInput" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photoDescInput">Description / Known Context</label>
+            <textarea id="photoDescInput" class="form-textarea" placeholder="Add any details you recall about this occasion..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="photoPeopleInput">Recognized / Pictured People (comma-separated)</label>
+            <input type="text" id="photoPeopleInput" class="form-input" placeholder="e.g. Sarah Jenkins, Leo Jenkins">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('uploadPhotoModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitPhotoUploadBtn">Upload &amp; Analyze</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/memories.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Netlify and Cloudflare Pages Routing & API Proxy
+/api/* https://masthishq-backend.onrender.com/api/:splat 200
+/uploads/* https://masthishq-backend.onrender.com/uploads/:splat 200
+/* /index.html 200

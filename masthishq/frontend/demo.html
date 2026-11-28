@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hackathon Demonstration Mode — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .demo-hero-banner {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .demo-steps-nav {
+      display: flex;
+      gap: var(--space-2);
+      overflow-x: auto;
+      padding-bottom: var(--space-2);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .demo-step-tab {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      transition: all var(--transition-fast);
+    }
+    .demo-step-tab:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+    .demo-step-tab.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border-color: var(--btn-primary-bg);
+    }
+    .demo-step-content {
+      display: none;
+    }
+    .demo-step-content.active {
+      display: block;
+    }
+    .demo-canvas-box {
+      background: #000000;
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      aspect-ratio: 16/9;
+      max-height: 380px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: var(--space-4);
+    }
+    .face-box-overlay {
+      position: absolute;
+      border: 2px solid #22C55E;
+      background: rgba(34, 197, 94, 0.15);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 11px;
+      color: #FFFFFF;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      transition: all 0.3s ease;
+    }
+    .demo-tier-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      background: #FFFFFF;
+      margin-bottom: var(--space-3);
+      transition: all var(--transition-fast);
+    }
+    .demo-tier-card.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-light);
+    }
+    .demo-guide-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      margin-top: var(--space-8);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" aria-label="Application Sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span>Masthishq</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label" data-i18n="nav.section">Navigation</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span data-i18n="nav.overview">Overview</span>
+        </a>
+        <a href="assistant.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="nav.assistant">AI Assistant</span>
+        </a>
+        <a href="memories.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="nav.memories">My Memories</span>
+        </a>
+        <a href="people.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="nav.people">People</span>
+        </a>
+        <a href="objects.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span data-i18n="nav.objects">Objects</span>
+        </a>
+        <a href="timeline.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span data-i18n="nav.timeline">Memory Timeline</span>
+        </a>
+        <a href="demo.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="nav.demo" style="font-weight: 600;">Hackathon Demo</span>
+        </a>
+        <a href="onboarding.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-i18n="nav.onboarding">Getting Started</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label">Evaluator Mode</div>
+          <a href="caregiver.html" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 11px;">
+            Switch to Caregiver Portal &rarr;
+          </a>
+        </div>
+        <div class="user-profile-badge">
+          <div class="avatar-placeholder avatar-sm">RP</div>
+          <div class="user-profile-info">
+            <div class="user-name">Raj (Patient)</div>
+            <div class="user-role-label">Demonstration Space</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="header-breadcrumb">
+            <span>Masthishq</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current">Hackathon Demonstration Wizard</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Text Sizing -->
+          <div style="display: flex; gap: 2px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 4px;">
+            <button class="btn-text" onclick="setQuickFontSize('normal')" style="padding: 2px 6px; font-size: 11px; font-weight: 600;" title="Normal font size">A</button>
+            <button class="btn-text" onclick="setQuickFontSize('large')" style="padding: 2px 6px; font-size: 13px; font-weight: 600;" title="Large font size">A+</button>
+            <button class="btn-text" onclick="setQuickFontSize('xlarge')" style="padding: 2px 6px; font-size: 15px; font-weight: 600;" title="Extra large font size">A++</button>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="header-lang-switcher" style="display: flex; gap: 4px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 6px;">
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Lang:</span>
+            <button class="btn-text" onclick="I18n.switchLanguage('en')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">EN</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('hi')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">HI</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('or')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">OR</button>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" id="btnResetDemoData" onclick="resetDemoState()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Reset Demo State</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- Hero Banner -->
+        <div class="demo-hero-banner">
+          <div>
+            <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1);">
+              <span class="badge badge-primary" style="font-size: 11px; text-transform: uppercase;">Official Evaluation Environment</span>
+              <span class="badge badge-success" style="font-size: 11px;">7-Step Interactive Verification</span>
+            </div>
+            <h1 style="font-size: var(--font-size-2xl); font-weight: 700; margin-bottom: var(--space-1);">
+              Cognitive Assistance in Real-World Scenarios
+            </h1>
+            <p style="color: var(--text-secondary); font-size: var(--font-size-sm); max-width: 680px;">
+              Profile: <strong>Raj</strong> (72, Mild Cognitive Impairment) &bull; Grandson: <strong>Rahul</strong> (24) &bull; Location: <strong>Bhubaneswar</strong> &bull; Object: <strong>Reading Eyeglasses</strong>. Experience how Masthishq reconstructs memory, adapts hints, and grounds responses in caregiver-verified facts.
+            </p>
+          </div>
+          <div style="display: flex; gap: var(--space-2);">
+            <button class="btn btn-primary" onclick="startTour()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Begin Guided Tour</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Navigation Tabs -->
+        <div class="demo-steps-nav" id="demoStepTabs" role="tablist">
+          <button class="demo-step-tab active" data-step="1" onclick="selectDemoStep(1)">
+            <span>1</span> Face Recognition
+          </button>
+          <button class="demo-step-tab" data-step="2" onclick="selectDemoStep(2)">
+            <span>2</span> Memory Retrieval
+          </button>
+          <button class="demo-step-tab" data-step="3" onclick="selectDemoStep(3)">
+            <span>3</span> Object Memory
+          </button>
+          <button class="demo-step-tab" data-step="4" onclick="selectDemoStep(4)">
+            <span>4</span> Memory Reconstruction
+          </button>
+          <button class="demo-step-tab" data-step="5" onclick="selectDemoStep(5)">
+            <span>5</span> Evidence Verification
+          </button>
+          <button class="demo-step-tab" data-step="6" onclick="selectDemoStep(6)">
+            <span>6</span> Adaptive 3-Tier Assistance
+          </button>
+          <button class="demo-step-tab" data-step="7" onclick="selectDemoStep(7)">
+            <span>7</span> Caregiver Verification
+          </button>
+        </div>
+
+        <!-- Step 1: Face Recognition -->
+        <div class="demo-step-content active" id="demoStep1">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 1 &mdash; Real-Time Family Member Face Recognition</h3>
+                <p class="card-subtitle">Local computer vision with confidence-weighted relational matching.</p>
+              </div>
+              <span class="badge badge-info">Computer Vision &bull; Privacy-Safe</span>
+            </div>
+            <div class="card-body">
+              <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+                <div>
+                  <div class="demo-canvas-box" id="step1CameraBox">
+                    <!-- SVG illustration of family face feed -->
+                    <div style="text-align: center; padding: var(--space-4);">
+                      <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="1.5" style="margin: 0 auto var(--space-2);"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <div style="font-size: 13px; color: #888888;" id="step1CameraStatus">Live Camera Feed / Simulated Frame Ready</div>
+                    </div>
+
+                    <div id="step1DetectionOverlay" class="face-box-overlay" style="display: none; top: 18%; left: 28%; width: 44%; height: 60%;">
+                      <span>Rahul (Grandson)</span>
+                      <span style="font-size: 9px; opacity: 0.9;">Match: 98.4% &bull; Caregiver Verified</span>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; gap: var(--space-3);">
+                    <button class="btn btn-primary btn-sm" id="btnRunFaceScan" onclick="runSimulatedFaceScan()">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg>
+                      <span>Simulate Live Face Recognition</span>
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="speakDemoText('Rahul is here. Your 24-year-old grandson.')">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span>Listen to Vocal Hint</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div id="step1ResultCard" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-4); background: var(--bg-light);">
+                  <h4 style="font-size: var(--font-size-base); font-weight: 600; margin-bottom: var(--space-2);">Identified Relational Context</h4>
+                  <div id="step1Details" style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+                    <p style="margin-bottom: var(--space-3);">Click <strong>"Simulate Live Face Recognition"</strong> to trigger the computer vision detector on patient Raj's visitor.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: flex-end; gap: var(--space-2);">
+              <button class="btn btn-primary btn-sm" onclick="selectDemoStep(2)">Proceed to Step 2: Memory Retrieval &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Personal Memory Retrieval -->
+        <div class="demo-step-content" id="demoStep2">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 2 &mdash; Grounded Personal Memory Retrieval</h3>
+                <p class="card-subtitle">Zero-hallucination semantic search across SQLite Knowledge Graph.</p>
+              </div>
+              <span class="badge badge-info">Gemini + Vector RAG</span>
+            </div>
+            <div class="card-body">
+              <div style="margin-bottom: var(--space-4);">
+                <label class="form-label" style="font-weight: 600;">Patient Query:</label>
+                <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-3);">
+                  <input type="text" class="form-control" id="step2QueryInput" value="Who is Rahul and when did he visit me last?">
+                  <button class="btn btn-primary" onclick="runDemoMemoryQuery()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span>Ask Masthishq</span>
+                  </button>
+                </div>
+                <div style="display: flex; gap: var(--space-2);">
+                  <span style="font-size: 11px; color: var(--text-muted);">Quick Prompts:</span>
+                  <button class="btn-text" style="font-size: 11px;" onclick="setAndRunStep2Query('Who is Rahul?')">&ldquo;Who is Rahul?&rdquo;</button>
+                  <button class="btn-text" style="font-size: 11px;" onclick="setAndRunStep2Query('राहुल कौन है?')">&ldquo;राहुल कौन है? (Hindi)&rdquo;</button>
+                  <button class="btn-text" style="font-size: 11px;" onclick="setAndRunStep2Query('ରାହୁଲ କିଏ?')">&ldquo;ରାହୁଲ କିଏ? (Odia)&rdquo;</button>
+                </div>
+              </div>
+
+              <div id="step2AnswerCard" class="card" style="background: var(--bg-light); border: 1px solid var(--border-color); display: none;">
+                <div class="card-body">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-2);">
+                    <div style="display: flex; align-items: center; gap: var(--space-2);">
+                      <span class="badge badge-success">Grounded &bull; Zero Hallucination</span>
+                      <span class="badge badge-secondary" id="step2LangBadge">English</span>
+                    </div>
+                    <button class="btn-icon" onclick="speakDemoText(document.getElementById('step2AnswerText').textContent)" title="Listen to answer">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </button>
+                  </div>
+                  <p id="step2AnswerText" style="font-size: var(--font-size-md); line-height: 1.6; color: var(--text-primary); font-weight: 500;"></p>
+                  <div style="margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-color); font-size: 11px; color: var(--text-muted); display: flex; gap: var(--space-4);">
+                    <span><strong>Source:</strong> Caregiver Log & Family Graph</span>
+                    <span><strong>Confidence:</strong> 99.1%</span>
+                    <span><strong>Evidence:</strong> Verified by Daughter Sarah on Nov 16</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" onclick="selectDemoStep(1)">&larr; Previous Step</button>
+              <button class="btn btn-primary btn-sm" onclick="selectDemoStep(3)">Proceed to Step 3: Object Memory &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Object Memory -->
+        <div class="demo-step-content" id="demoStep3">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 3 &mdash; Everyday Object Tracking & Location Recall</h3>
+                <p class="card-subtitle">Resolving "Where did I put my reading glasses?" with spatial timeline history.</p>
+              </div>
+              <span class="badge badge-info">Spatial Object History</span>
+            </div>
+            <div class="card-body">
+              <div class="row" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-6);">
+                <div>
+                  <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-5); background: #FFFFFF; margin-bottom: var(--space-4);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-3);">
+                      <div>
+                        <div style="display: flex; align-items: center; gap: var(--space-2);">
+                          <h4 style="font-size: var(--font-size-lg); font-weight: 700;">Reading Eyeglasses</h4>
+                          <span class="badge badge-success">Verified Location</span>
+                        </div>
+                        <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: 2px;">Black-rimmed reading glasses in tortoiseshell case</p>
+                      </div>
+                      <button class="btn btn-secondary btn-sm" onclick="speakDemoText('Your reading glasses are on the Oak Study Desk near the window. Last recorded today at 9:15 AM.')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                        <span>Listen</span>
+                      </button>
+                    </div>
+
+                    <div style="background: var(--bg-light); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-4); margin-bottom: var(--space-4);">
+                      <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; margin-bottom: var(--space-1);">Current Location</div>
+                      <div style="font-size: var(--font-size-md); font-weight: 700; color: var(--text-primary); margin-bottom: var(--space-1);">
+                        Oak Study Desk (Near Window)
+                      </div>
+                      <div style="font-size: var(--font-size-xs); color: var(--text-secondary);">
+                        Recorded Today at <strong>9:15 AM</strong> &bull; Detected via Room Sensor / Camera
+                      </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-sm" onclick="showToast('Query answered: Your glasses are on the Oak Study Desk near the window.', 'info')">
+                      <span>Query "Where did I leave my glasses?"</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 style="font-size: var(--font-size-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: var(--space-3);">
+                    Chronological Location Timeline
+                  </h4>
+                  <div style="display: flex; flex-direction: column; gap: var(--space-3); border-left: 2px solid var(--border-color); padding-left: var(--space-4); margin-left: var(--space-2);">
+                    <div style="position: relative;">
+                      <div style="position: absolute; left: -21px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-blue);"></div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Today &bull; 9:15 AM (Current)</div>
+                      <div style="font-weight: 600; font-size: var(--font-size-sm);">Oak Study Desk near window</div>
+                      <div style="font-size: 11px; color: var(--text-secondary);">Detected during morning tea reading</div>
+                    </div>
+                    <div style="position: relative;">
+                      <div style="position: absolute; left: -21px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-color);"></div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Yesterday &bull; 8:45 PM</div>
+                      <div style="font-weight: 600; font-size: var(--font-size-sm);">Bedside Table (Right drawer)</div>
+                      <div style="font-size: 11px; color: var(--text-secondary);">Placed before sleeping</div>
+                    </div>
+                    <div style="position: relative;">
+                      <div style="position: absolute; left: -21px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--border-color);"></div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Yesterday &bull; 4:20 PM</div>
+                      <div style="font-weight: 600; font-size: var(--font-size-sm);">Living Room Coffee Table</div>
+                      <div style="font-size: 11px; color: var(--text-secondary);">Used while reviewing photo album with Rahul</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" onclick="selectDemoStep(2)">&larr; Previous Step</button>
+              <button class="btn btn-primary btn-sm" onclick="selectDemoStep(4)">Proceed to Step 4: Memory Reconstruction &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Memory Reconstruction -->
+        <div class="demo-step-content" id="demoStep4">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 4 &mdash; Complex Memory Reconstruction</h3>
+                <p class="card-subtitle">Assembling people, sensory anchors, events, and caregiver affirmations.</p>
+              </div>
+              <span class="badge badge-info">Sensory Anchors & Graph</span>
+            </div>
+            <div class="card-body">
+              <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-5); background: #FFFFFF;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4);">
+                  <div>
+                    <span class="badge badge-primary" style="margin-bottom: var(--space-1);">Event &bull; Important Events</span>
+                    <h2 style="font-size: var(--font-size-xl); font-weight: 700;">Raj's 75th Birthday Celebration</h2>
+                    <p style="font-size: var(--font-size-xs); color: var(--text-secondary);">October 12, 2026 &bull; Family Home (Bhubaneswar)</p>
+                  </div>
+                  <button class="btn btn-primary btn-sm" onclick="speakDemoText('On your 75th birthday on October 12, your family gathered at home. Rahul made you a hand-painted card, and Sarah brewed your favorite cardamom tea.')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span>Listen to Memory Narration</span>
+                  </button>
+                </div>
+
+                <div class="row" style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
+                  <div>
+                    <p style="font-size: var(--font-size-base); line-height: 1.7; color: var(--text-primary); margin-bottom: var(--space-4);">
+                      "The whole family gathered at our living room in Bhubaneswar. Rahul surprised you with a hand-painted watercolor portrait of the courtyard garden, and Sarah baked a lemon tart. You spent two hours on the front veranda listening to classic Odia songs while sharing hot cardamom tea with Rahul."
+                    </p>
+
+                    <div style="background: var(--bg-light); border-left: 3px solid var(--accent-blue); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4);">
+                      <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px;">Sensory Anchors</div>
+                      <div style="font-size: var(--font-size-sm); color: var(--text-primary);">
+                        Fresh cardamom tea aroma &bull; Watercolor portrait &bull; Afternoon courtyard sunlight &bull; Classic Odia radio music
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-3); background: var(--bg-light);">
+                      <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-2);">Connected Family</div>
+                      <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+                        <div style="display: flex; align-items: center; gap: var(--space-2);">
+                          <div class="avatar-placeholder avatar-sm" style="font-size: 10px;">RJ</div>
+                          <div>
+                            <div style="font-size: 12px; font-weight: 600;">Rahul</div>
+                            <div style="font-size: 10px; color: var(--text-muted);">Grandson (Presented Card)</div>
+                          </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: var(--space-2);">
+                          <div class="avatar-placeholder avatar-sm" style="font-size: 10px;">SJ</div>
+                          <div>
+                            <div style="font-size: 12px; font-weight: 600;">Sarah</div>
+                            <div style="font-size: 10px; color: var(--text-muted);">Daughter (Caregiver)</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" onclick="selectDemoStep(3)">&larr; Previous Step</button>
+              <button class="btn btn-primary btn-sm" onclick="selectDemoStep(5)">Proceed to Step 5: Evidence Verification &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Evidence Verification -->
+        <div class="demo-step-content" id="demoStep5">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 5 &mdash; Evidence Verification Engine</h3>
+                <p class="card-subtitle">Auditable provenance separating verified truth from unverified claims.</p>
+              </div>
+              <span class="badge badge-success">Cryptographic / Sovereign Audit</span>
+            </div>
+            <div class="card-body">
+              <div class="row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+                <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-4); background: #FFFFFF;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                    <h4 style="font-size: var(--font-size-base); font-weight: 700;">Verified Memory Record</h4>
+                    <span class="badge badge-success">Caregiver Verified</span>
+                  </div>
+                  <table style="width: 100%; font-size: var(--font-size-xs); border-collapse: collapse;">
+                    <tr style="border-bottom: 1px solid var(--border-light);">
+                      <td style="padding: 8px 0; font-weight: 600; color: var(--text-muted); width: 35%;">Record ID</td>
+                      <td style="padding: 8px 0; font-family: monospace;">mem_verified_75th</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-light);">
+                      <td style="padding: 8px 0; font-weight: 600; color: var(--text-muted);">Verified By</td>
+                      <td style="padding: 8px 0;">Sarah Jenkins (Primary Caregiver / Daughter)</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-light);">
+                      <td style="padding: 8px 0; font-weight: 600; color: var(--text-muted);">Evidence Provenance</td>
+                      <td style="padding: 8px 0;">Photo EXIF timestamp (2026-10-12 16:42:10) + Digital calendar invite confirmation</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-light);">
+                      <td style="padding: 8px 0; font-weight: 600; color: var(--text-muted);">Verification Timestamp</td>
+                      <td style="padding: 8px 0;">2026-10-13 10:14:22 UTC</td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0; font-weight: 600; color: var(--text-muted);">Integrity Hash</td>
+                      <td style="padding: 8px 0; font-family: monospace; font-size: 10px;">sha256:7e9a2b84...c419e</td>
+                    </tr>
+                  </table>
+                </div>
+
+                <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-4); background: var(--bg-light);">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3);">
+                    <h4 style="font-size: var(--font-size-base); font-weight: 700;">Verification Policy Rules</h4>
+                    <span class="badge badge-primary">System Integrity</span>
+                  </div>
+                  <ul style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.8; padding-left: var(--space-4);">
+                    <li><strong>No Autonomous Medical Alterations:</strong> AI can suggest memory associations but cannot mark memories as verified without caregiver signoff.</li>
+                    <li><strong>Evidence Required for Critical Facts:</strong> Medication, addresses, and family identity must possess verified source attachments.</li>
+                    <li><strong>Unverified Badge Handling:</strong> Unconfirmed patient recollections are preserved as notes but flagged with yellow pending badges.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" onclick="selectDemoStep(4)">&larr; Previous Step</button>
+              <button class="btn btn-primary btn-sm" onclick="selectDemoStep(6)">Proceed to Step 6: Adaptive 3-Tier Assistance &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 6: Adaptive 3-Tier Assistance -->
+        <div class="demo-step-content" id="demoStep6">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 6 &mdash; Adaptive Cognitive Assistance (3-Tier Engine)</h3>
+                <p class="card-subtitle">Empowering cognitive autonomy by scaffolding hints rather than replacing recall.</p>
+              </div>
+              <span class="badge badge-info">Core Platform Innovation</span>
+            </div>
+            <div class="card-body">
+              <p style="font-size: var(--font-size-sm); color: var(--text-secondary); margin-bottom: var(--space-4);">
+                Scenario: Raj sees Rahul walking into the living room and hesitates. Compare how Masthishq adjusts its cognitive scaffold across the 3 tiers:
+              </p>
+
+              <div class="row" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-bottom: var(--space-5);">
+                <!-- Tier 1 -->
+                <div class="demo-tier-card" id="tierCard1" onclick="previewTier(1)">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                    <span class="badge badge-secondary">Tier 1</span>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Mild Difficulty</span>
+                  </div>
+                  <h4 style="font-size: var(--font-size-sm); font-weight: 700; margin-bottom: var(--space-1);">Subtle Hint</h4>
+                  <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-3);">
+                    Gentle clue preserving maximum independence and natural recall.
+                  </p>
+                  <div style="background: #F7F7F7; border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--font-size-xs); font-style: italic;">
+                    &ldquo;Someone close in your family who visited yesterday is standing here.&rdquo;
+                  </div>
+                  <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: var(--space-3);" onclick="event.stopPropagation(); speakDemoText('Someone close in your family who visited yesterday is standing here.')">
+                    <span>Listen (Tier 1)</span>
+                  </button>
+                </div>
+
+                <!-- Tier 2 -->
+                <div class="demo-tier-card selected" id="tierCard2" onclick="previewTier(2)">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                    <span class="badge badge-primary">Tier 2 (Recommended)</span>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--accent-blue);">Moderate</span>
+                  </div>
+                  <h4 style="font-size: var(--font-size-sm); font-weight: 700; margin-bottom: var(--space-1);">Relational Anchor</h4>
+                  <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-3);">
+                    Associates person with recent event and shared sensory memory.
+                  </p>
+                  <div style="background: #FFFFFF; border: 1px solid var(--accent-blue); border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--font-size-xs); font-style: italic;">
+                    &ldquo;Your grandson Rahul, who brought you cardamom tea and drew your portrait.&rdquo;
+                  </div>
+                  <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: var(--space-3);" onclick="event.stopPropagation(); speakDemoText('Your grandson Rahul, who brought you cardamom tea and drew your portrait.')">
+                    <span>Listen (Tier 2)</span>
+                  </button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="demo-tier-card" id="tierCard3" onclick="previewTier(3)">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2);">
+                    <span class="badge badge-secondary">Tier 3</span>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Severe Difficulty</span>
+                  </div>
+                  <h4 style="font-size: var(--font-size-sm); font-weight: 700; margin-bottom: var(--space-1);">Explicit Identification</h4>
+                  <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-3);">
+                    Direct, unambiguous factual statement to eliminate disorientation.
+                  </p>
+                  <div style="background: #F7F7F7; border-radius: var(--radius-sm); padding: var(--space-3); font-size: var(--font-size-xs); font-style: italic;">
+                    &ldquo;This is Rahul, your 24-year-old grandson. He is visiting you right now in your living room.&rdquo;
+                  </div>
+                  <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: var(--space-3);" onclick="event.stopPropagation(); speakDemoText('This is Rahul, your 24-year-old grandson. He is visiting you right now in your living room.')">
+                    <span>Listen (Tier 3)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" onclick="selectDemoStep(5)">&larr; Previous Step</button>
+              <button class="btn btn-primary btn-sm" onclick="selectDemoStep(7)">Proceed to Step 7: Caregiver Verification &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7: Caregiver Verification & Management -->
+        <div class="demo-step-content" id="demoStep7">
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3 class="card-title">Step 7 &mdash; Caregiver Memory Correction & Sovereignty</h3>
+                <p class="card-subtitle">Empowering family caregivers to audit, correct, and certify memory records.</p>
+              </div>
+              <span class="badge badge-primary">Caregiver Sovereignty</span>
+            </div>
+            <div class="card-body">
+              <div style="border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: var(--space-5); background: #FFFFFF; margin-bottom: var(--space-4);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-3);">
+                  <div>
+                    <span id="step7StatusBadge" class="badge badge-warning">Pending Caregiver Review</span>
+                    <h4 style="font-size: var(--font-size-base); font-weight: 700; margin-top: 4px;">Garden Tea Gathering Record</h4>
+                    <p style="font-size: 11px; color: var(--text-secondary);">Captured via Patient Audio Note</p>
+                  </div>
+                  <div id="step7VerifiedPill" style="display: none; align-items: center; gap: 4px; color: var(--status-verified-text); font-weight: 600; font-size: 12px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Caregiver Certified</span>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: var(--space-3);">
+                  <label class="form-label" style="font-size: 12px; font-weight: 600;">Memory Summary / Details:</label>
+                  <textarea id="step7MemoryText" class="form-control" rows="3">Sat in garden with nephew Rohan and discussed rose planting.</textarea>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Caregiver correction hint: Patient misidentified grandson Rahul as nephew Rohan.</div>
+                </div>
+
+                <div style="display: flex; gap: var(--space-2); margin-top: var(--space-4);">
+                  <button class="btn btn-secondary btn-sm" onclick="applyCaregiverCorrectionDemo()">
+                    <span>Apply Correction ("Rahul, grandson")</span>
+                  </button>
+                  <button class="btn btn-primary btn-sm" id="btnApproveSeal" onclick="approveAndSealMemoryDemo()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Approve & Verify Memory</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer" style="display: flex; justify-content: space-between;">
+              <button class="btn btn-secondary btn-sm" onclick="selectDemoStep(6)">&larr; Previous Step</button>
+              <button class="btn btn-primary btn-sm" onclick="resetDemoState(); selectDemoStep(1);">
+                <span>Complete Demonstration &amp; Restart &olarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Judge & Evaluator Guide Section -->
+        <div class="demo-guide-card">
+          <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <h3 style="font-size: var(--font-size-base); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">
+              Hackathon Judge & Evaluator Summary
+            </h3>
+          </div>
+
+          <div class="row" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4);">
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-4);">
+              <h4 style="font-size: 13px; font-weight: 700; margin-bottom: var(--space-1); color: var(--accent-blue);">1. The Human Problem</h4>
+              <p style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.6;">
+                Mild Cognitive Impairment (MCI) and Alzheimer's cause devastating disorientation, loss of personal history, and severe caregiver burnout. Generic AI assistants hallucinate and erode identity.
+              </p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-4);">
+              <h4 style="font-size: 13px; font-weight: 700; margin-bottom: var(--space-1); color: var(--accent-blue);">2. The Masthishq Breakthrough</h4>
+              <p style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.6;">
+                A local-first verified personal memory graph paired with Adaptive Cognitive Assistance. The platform supports natural recall through progressive scaffolding rather than creating helpless dependency.
+              </p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: var(--space-4);">
+              <h4 style="font-size: 13px; font-weight: 700; margin-bottom: var(--space-1); color: var(--accent-blue);">3. Multilingual & Sovereign Privacy</h4>
+              <p style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.6;">
+                Engineered with native English, Hindi, and Odia cross-lingual retrieval. All camera feeds and sensitive records remain locally anchored with full caregiver consent and verification auditability.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>

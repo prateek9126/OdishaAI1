@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="rahulClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#rahulClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#ECFDF5"/>
+    <circle cx="60" cy="60" r="54" fill="#D1FAE5"/>
+
+    <!-- Clothing: Dark Emerald Crewneck Sweater -->
+    <path d="M22 120 C22 92 38 84 60 84 C82 84 98 92 98 120 Z" fill="#065F46"/>
+    <!-- Collar -->
+    <path d="M50 84 C54 90 66 90 70 84" fill="none" stroke="#047857" stroke-width="3"/>
+
+    <!-- Neck -->
+    <rect x="52" y="68" width="16" height="18" rx="2" fill="#E2AC89"/>
+
+    <!-- Head / Face (Sharp youthful jaw) -->
+    <path d="M40 48 C40 34 49 30 60 30 C71 30 80 34 80 48 C80 64 71 73 60 73 C49 73 40 64 40 48 Z" fill="#F1C2A2"/>
+
+    <!-- Hair: Modern styled black taper cut -->
+    <path d="M38 46 C36 30 46 20 60 20 C74 20 84 30 82 46 C78 32 70 26 58 26 C46 26 40 34 38 46 Z" fill="#18181B"/>
+    <path d="M42 24 Q54 18 64 22" fill="#18181B"/>
+
+    <!-- Ears -->
+    <circle cx="39" cy="52" r="3.8" fill="#F1C2A2"/>
+    <circle cx="81" cy="52" r="3.8" fill="#F1C2A2"/>
+
+    <!-- Eyes (Bright, focused) -->
+    <circle cx="50" cy="50" r="2.2" fill="#09090B"/>
+    <circle cx="51" cy="49" r="0.8" fill="#FFFFFF"/>
+    <circle cx="70" cy="50" r="2.2" fill="#09090B"/>
+    <circle cx="71" cy="49" r="0.8" fill="#FFFFFF"/>
+
+    <!-- Eyebrows (Neat dark brows) -->
+    <path d="M45 43 Q50 41 55 43" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M65 43 Q70 41 75 43" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M59 50 Q60 57 63 57" fill="none" stroke="#C48866" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Cheerful youthful smile -->
+    <path d="M52 63 Q60 68 68 63" fill="none" stroke="#991B1B" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#A7F3D0" stroke-width="3"/>
+</svg>

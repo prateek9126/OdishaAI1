@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started • Masthishq Cognitive Assistance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .onboarding-container {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: var(--space-6);
+    }
+    .wizard-progress {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: var(--space-8);
+    }
+    .wizard-progress::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 20px;
+      right: 20px;
+      height: 2px;
+      background: var(--border-color);
+      z-index: 1;
+    }
+    .step-indicator {
+      position: relative;
+      z-index: 2;
+      background: #FFFFFF;
+      padding: 0 10px;
+      text-align: center;
+    }
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xs);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .step-indicator.active .step-circle {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+    .step-indicator.completed .step-circle {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: #FFFFFF;
+    }
+    .step-label {
+      font-size: var(--font-size-xs);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .selection-card {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: var(--space-4);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      margin-bottom: var(--space-3);
+    }
+    .selection-card:hover {
+      border-color: var(--color-primary);
+      background-color: var(--bg-secondary);
+    }
+    .selection-card.selected {
+      border-color: var(--color-accent);
+      background-color: #EFF6FF;
+    }
+  </style>
+</head>
+<body class="app-body">
+  <!-- Network Status Banner -->
+  <div id="offlineStatusBanner" class="alert alert-danger" style="display: none; border-radius: 0; margin: 0; text-align: center;">
+    <span data-i18n="offline.banner">You are currently working offline. Locally stored records remain accessible.</span>
+  </div>
+
+  <div class="onboarding-container">
+    <!-- Header -->
+    <div style="text-align: center; margin-bottom: var(--space-8);">
+      <a href="dashboard.html" class="brand-logo" style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; text-decoration: none;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3a9 9 0 0 0 0 18"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span style="font-size: var(--font-size-lg); font-weight: 700; color: #111111; letter-spacing: -0.02em;">MASTHISHQ</span>
+      </a>
+      <h1 style="font-size: var(--font-size-xl); font-weight: 700;" data-i18n="onboard.title">Welcome to Masthishq</h1>
+      <p style="color: var(--text-secondary); font-size: var(--font-size-sm); max-width: 500px; margin: 0 auto;" data-i18n="onboard.subtitle">
+        A human-centered cognitive assistance platform designed for comfort, dignity, and personal reassurance.
+      </p>
+    </div>
+
+    <!-- Wizard Steps Indicator -->
+    <div class="wizard-progress">
+      <div class="step-indicator active" id="stepIndicator1">
+        <div class="step-circle">1</div>
+        <div class="step-label">Role &amp; Language</div>
+      </div>
+      <div class="step-indicator" id="stepIndicator2">
+        <div class="step-circle">2</div>
+        <div class="step-label">Assistance Level</div>
+      </div>
+      <div class="step-indicator" id="stepIndicator3">
+        <div class="step-circle">3</div>
+        <div class="step-label">Accessibility</div>
+      </div>
+      <div class="step-indicator" id="stepIndicator4">
+        <div class="step-circle">4</div>
+        <div class="step-label">Privacy &amp; Consent</div>
+      </div>
+    </div>
+
+    <!-- Step 1: Role & Language Selection -->
+    <div class="card" id="onboardingStep1">
+      <div class="card-header">
+        <h3 class="card-title">Step 1: Your Role &amp; Preferred Language</h3>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label class="form-label" style="font-weight: 600;">How will you be using Masthishq?</label>
+          <div class="grid grid-2 gap-3">
+            <div class="selection-card selected" id="roleCardPatient" onclick="selectRole('patient')">
+              <h4 style="font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">Patient (Personal Memory Space)</h4>
+              <p style="font-size: var(--font-size-xs); color: var(--text-secondary);">
+                For individuals seeking gentle memory orientation, familiar face recognition, and daily assistance.
+              </p>
+            </div>
+            <div class="selection-card" id="roleCardCaregiver" onclick="selectRole('caregiver')">
+              <h4 style="font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">Caregiver / Family Member</h4>
+              <p style="font-size: var(--font-size-xs); color: var(--text-secondary);">
+                For designated relatives or healthcare aides managing memory verification, contacts, and routines.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-4);">
+          <label class="form-label" for="onboardName" style="font-weight: 600;">Your Full Name</label>
+          <input type="text" id="onboardName" class="form-input" placeholder="e.g., Eleanor Vance or Raj Kumar" value="Eleanor Vance">
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-4);">
+          <label class="form-label" for="onboardLanguage" style="font-weight: 600;">Preferred Language for Conversation &amp; Interface</label>
+          <select id="onboardLanguage" class="form-select" onchange="previewLanguage(this.value)">
+            <option value="en" selected>English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="or">ଓଡ଼ିଆ (Odia)</option>
+          </select>
+          <p class="form-help">You can ask questions and hear audio answers in this language.</p>
+        </div>
+
+        <div class="flex justify-between items-center" style="margin-top: var(--space-6);">
+          <div></div>
+          <button type="button" class="btn btn-primary" onclick="goToStep(2)">Continue &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Cognitive Assistance Level -->
+    <div class="card" id="onboardingStep2" style="display: none;">
+      <div class="card-header">
+        <h3 class="card-title">Step 2: Adaptive Cognitive Assistance Preference</h3>
+      </div>
+      <div class="card-body">
+        <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-bottom: var(--space-4);">
+          Masthishq provides 3 levels of progressive assistance to preserve your cognitive independence while ensuring you always feel supported.
+        </p>
+
+        <div class="selection-card" id="levelCard1" onclick="selectLevel(1)">
+          <div class="flex items-center justify-between">
+            <h4 style="font-size: var(--font-size-sm); font-weight: 600;">Level 1: Subtle Orientation</h4>
+            <span class="badge badge-neutral" style="font-size: 11px;">Gentle Clue</span>
+          </div>
+          <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: 4px;">
+            Provides minimal reassurance without direct answers (e.g. <em>"This person looks familiar to you"</em>).
+          </p>
+        </div>
+
+        <div class="selection-card" id="levelCard2" onclick="selectLevel(2)">
+          <div class="flex items-center justify-between">
+            <h4 style="font-size: var(--font-size-sm); font-weight: 600;">Level 2: Relational Anchor</h4>
+            <span class="badge badge-neutral" style="font-size: 11px;">Category &amp; Context</span>
+          </div>
+          <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: 4px;">
+            Reminds you of categories or relationships (e.g. <em>"This person is a member of your immediate family"</em>).
+          </p>
+        </div>
+
+        <div class="selection-card selected" id="levelCard3" onclick="selectLevel(3)">
+          <div class="flex items-center justify-between">
+            <h4 style="font-size: var(--font-size-sm); font-weight: 600;">Level 3: Explicit Identification (Recommended)</h4>
+            <span class="badge badge-blue" style="font-size: 11px;">Full Answer</span>
+          </div>
+          <p style="font-size: var(--font-size-xs); color: var(--text-secondary); margin-top: 4px;">
+            Provides complete, clear, reassuring verified answers (e.g. <em>"This is Sarah Jenkins, your daughter."</em>).
+          </p>
+        </div>
+
+        <div class="flex justify-between items-center" style="margin-top: var(--space-6);">
+          <button type="button" class="btn btn-outline" onclick="goToStep(1)">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(3)">Continue &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Accessibility & Voice Speed -->
+    <div class="card" id="onboardingStep3" style="display: none;">
+      <div class="card-header">
+        <h3 class="card-title">Step 3: Accessibility &amp; Voice Settings</h3>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label class="form-label" style="font-weight: 600;">Interface Text Sizing</label>
+          <div class="grid grid-3 gap-2">
+            <button type="button" class="btn btn-outline" id="fontBtnNormal" onclick="selectFontSize('normal')">Standard (14px)</button>
+            <button type="button" class="btn btn-primary" id="fontBtnLarge" onclick="selectFontSize('large')">Large (16px)</button>
+            <button type="button" class="btn btn-outline" id="fontBtnXLarge" onclick="selectFontSize('xlarge')">Extra Large (18px)</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-4);">
+          <label class="form-label" for="onboardVoiceSpeed" style="font-weight: 600;">Voice Assistant Speech Rate</label>
+          <select id="onboardVoiceSpeed" class="form-select">
+            <option value="slow">Gentle &amp; Slow (Comfortable comprehension)</option>
+            <option value="normal" selected>Normal Conversational Rate</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-4);">
+          <label class="flex items-center gap-2" style="cursor: pointer;">
+            <input type="checkbox" id="onboardHighContrast" onchange="toggleHighContrastPreview(this.checked)">
+            <span style="font-weight: 500; font-size: var(--font-size-sm);">Enable High Contrast View (Sharp black borders and maximum legibility)</span>
+          </label>
+        </div>
+
+        <div class="flex justify-between items-center" style="margin-top: var(--space-6);">
+          <button type="button" class="btn btn-outline" onclick="goToStep(2)">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="goToStep(4)">Continue &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Transparent Privacy, Media Permissions & Consent -->
+    <div class="card" id="onboardingStep4" style="display: none;">
+      <div class="card-header">
+        <h3 class="card-title">Step 4: Privacy Transparency &amp; Sovereign Consent</h3>
+      </div>
+      <div class="card-body">
+        <div class="card" style="background: var(--bg-secondary); border-left: 3px solid var(--color-accent); margin-bottom: var(--space-4);">
+          <div class="card-body" style="padding: 12px 16px;">
+            <h4 style="font-size: var(--font-size-sm); font-weight: 600; margin-bottom: 4px;">Honest Camera &amp; Microphone Notice</h4>
+            <p style="font-size: var(--font-size-xs); color: var(--text-secondary); line-height: 1.5;">
+              • <strong>Camera Access:</strong> Masthishq accesses your camera only when you click "Scan Face" or "Find Object". We never perform continuous background room recording.<br>
+              • <strong>Microphone:</strong> Used only when you tap "Speak" to ask a question.<br>
+              • <strong>Memory Storage:</strong> Your personal memories and family photos are stored strictly in your private database. We never sell your data or train external public models on your private life.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="flex items-start gap-2" style="cursor: pointer; margin-bottom: 12px;">
+            <input type="checkbox" id="consentStorage" checked>
+            <span style="font-size: var(--font-size-xs); color: var(--text-primary); line-height: 1.4;">
+              I consent to storing my personal memories, tracked belongings, and care reminders in my persistent Masthishq memory engine.
+            </span>
+          </label>
+
+          <label class="flex items-start gap-2" style="cursor: pointer; margin-bottom: 12px;">
+            <input type="checkbox" id="consentCaregiver" checked>
+            <span style="font-size: var(--font-size-xs); color: var(--text-primary); line-height: 1.4;">
+              I authorize my designated family caregiver to view and verify my memory records and daily care schedule.
+            </span>
+          </label>
+        </div>
+
+        <div class="flex justify-between items-center" style="margin-top: var(--space-6);">
+          <button type="button" class="btn btn-outline" onclick="goToStep(3)">&larr; Back</button>
+          <button type="button" class="btn btn-primary" onclick="completeOnboarding()">Complete Setup &amp; Enter Dashboard &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let selectedRole = 'patient';
+    let selectedLevel = 3;
+    let selectedFontSize = 'large';
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('roleCardPatient').classList.toggle('selected', role === 'patient');
+      document.getElementById('roleCardCaregiver').classList.toggle('selected', role === 'caregiver');
+    }
+
+    function selectLevel(lvl) {
+      selectedLevel = lvl;
+      [1, 2, 3].forEach(l => {
+        document.getElementById(`levelCard${l}`).classList.toggle('selected', l === lvl);
+      });
+    }
+
+    function selectFontSize(size) {
+      selectedFontSize = size;
+      ['normal', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById('fontBtn' + s.charAt(0).toUpperCase() + s.slice(1));
+        if (btn) {
+          btn.className = s === size ? 'btn btn-primary' : 'btn btn-outline';
+        }
+      });
+      localStorage.setItem('masthishq_pref_fontsize', size);
+      if (typeof applyAccessibilityPreferences === 'function') {
+        applyAccessibilityPreferences();
+      }
+    }
+
+    function toggleHighContrastPreview(enabled) {
+      localStorage.setItem('masthishq_pref_contrast', enabled);
+      if (typeof applyAccessibilityPreferences === 'function') {
+        applyAccessibilityPreferences();
+      }
+    }
+
+    function previewLanguage(lang) {
+      if (window.I18n) {
+        I18n.setLanguage(lang);
+      }
+    }
+
+    function goToStep(stepNum) {
+      [1, 2, 3, 4].forEach(s => {
+        const card = document.getElementById(`onboardingStep${s}`);
+        const indicator = document.getElementById(`stepIndicator${s}`);
+        if (card) card.style.display = s === stepNum ? 'block' : 'none';
+        if (indicator) {
+          indicator.classList.remove('active', 'completed');
+          if (s < stepNum) indicator.classList.add('completed');
+          if (s === stepNum) indicator.classList.add('active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function completeOnboarding() {
+      const name = document.getElementById('onboardName').value.trim() || 'Eleanor Vance';
+      const language = document.getElementById('onboardLanguage').value;
+      const voiceSpeed = document.getElementById('onboardVoiceSpeed').value;
+      const highContrast = document.getElementById('onboardHighContrast').checked;
+
+      // Persist locally
+      localStorage.setItem('masthishq_lang', language);
+      localStorage.setItem('masthishq_pref_fontsize', selectedFontSize);
+      localStorage.setItem('masthishq_pref_contrast', highContrast);
+      localStorage.setItem('masthishq_onboarding_completed', 'true');
+
+      try {
+        if (window.Api && Api.settings) {
+          await Api.settings.update({
+            name,
+            preferred_language: language,
+            assistance_preferences: {
+              preferred_level: selectedLevel,
+              voice_speed: voiceSpeed,
+              font_size: selectedFontSize,
+              high_contrast: highContrast
+            }
+          });
+        }
+      } catch (e) {
+        console.warn('Could not sync remote settings, using local configuration:', e.message);
+      }
+
+      showToast('Onboarding configuration saved successfully', 'success');
+
+      setTimeout(() => {
+        if (selectedRole === 'caregiver') {
+          window.location.href = 'caregiver.html';
+        } else {
+          window.location.href = 'dashboard.html';
+        }
+      }, 700);
+    }
+  </script>
+</body>
+</html>

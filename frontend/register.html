@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v18"/>
+          <path d="M3 12h18"/>
+        </svg>
+      </span>
+      <span>Masthishq</span>
+    </a>
+    <a href="login.html" class="btn btn-outline btn-sm">Sign In Instead</a>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card" style="max-width: 480px;">
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">Initialize a personal memory space or caregiver portal</p>
+
+      <div class="auth-notice-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; color: var(--accent-blue);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>Phase 2 Live Account Provisioning:</strong> Connects to Node.js / SQLite backend. User records, profiles, and proxy consent links are committed securely.
+        </div>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label class="form-label">Account Role <span class="form-required">*</span></label>
+          <div class="role-choice-grid">
+            <div class="role-card selected" id="rolePatientCard" onclick="selectRole('patient')">
+              <span class="role-card-title">Patient Profile</span>
+              <span class="role-card-desc">For individuals seeking memory support</span>
+            </div>
+            <div class="role-card" id="roleCaregiverCard" onclick="selectRole('caregiver')">
+              <span class="role-card-title">Caregiver Portal</span>
+              <span class="role-card-desc">For family members or care teams</span>
+            </div>
+          </div>
+          <input type="hidden" id="selectedRoleInput" value="patient">
+        </div>
+
+        <div class="form-group" id="caregiverLinkGroup" style="display: none;">
+          <label class="form-label" for="regPatientLinkEmail">Patient's Email to Link (Optional)</label>
+          <input type="email" id="regPatientLinkEmail" class="form-input" placeholder="e.g. eleanor.vance@example.com">
+          <span class="form-helper">Establishes authorized caregiver relationship with an existing patient</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name <span class="form-required">*</span></label>
+          <input type="text" id="regName" class="form-input" placeholder="e.g. Eleanor Vance" required>
+          <span class="form-error-msg">Please enter your full name</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address <span class="form-required">*</span></label>
+          <input type="email" id="regEmail" class="form-input" placeholder="e.g. name@example.com" required>
+          <span class="form-error-msg">Please enter a valid email address</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password <span class="form-required">*</span></label>
+          <input type="password" id="regPassword" class="form-input" placeholder="Create a secure password (min. 8 characters)" minlength="8" required>
+          <span class="form-error-msg">Password must be at least 8 characters</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="regConfirmPassword">Confirm Password <span class="form-required">*</span></label>
+          <input type="password" id="regConfirmPassword" class="form-input" placeholder="Re-enter password" required>
+          <span class="form-error-msg" id="passwordMismatchMsg">Passwords do not match</span>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-4);">
+          <label class="form-checkbox-label">
+            <input type="checkbox" id="consentCheckbox" required>
+            <span>
+              I confirm patient or designated medical proxy consent to initialize a memory space, and agree to the <a href="terms.html" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">Terms &amp; Conditions</a> and <a href="privacy.html" target="_blank" style="color: var(--accent-blue); text-decoration: underline;">Privacy Policy</a>.
+            </span>
+          </label>
+          <span class="form-error-msg" id="consentErrorMsg">Consent is required to proceed</span>
+        </div>
+
+        <button type="submit" id="regSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: var(--space-3);">
+          Complete Registration
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function selectRole(role) {
+      document.getElementById("selectedRoleInput").value = role;
+      document.getElementById("rolePatientCard").classList.toggle("selected", role === "patient");
+      document.getElementById("roleCaregiverCard").classList.toggle("selected", role === "caregiver");
+      const linkGroup = document.getElementById("caregiverLinkGroup");
+      if (linkGroup) linkGroup.style.display = role === "caregiver" ? "block" : "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("registerForm");
+      const submitBtn = document.getElementById("regSubmitBtn");
+
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          let valid = validateForm(form);
+          const p1 = document.getElementById("regPassword").value;
+          const p2 = document.getElementById("regConfirmPassword").value;
+          const mismatchMsg = document.getElementById("passwordMismatchMsg");
+          const consent = document.getElementById("consentCheckbox").checked;
+          const consentError = document.getElementById("consentErrorMsg");
+
+          if (p1 !== p2) {
+            valid = false;
+            mismatchMsg.style.display = "block";
+            document.getElementById("regConfirmPassword").closest(".form-group").classList.add("has-error");
+          } else {
+            mismatchMsg.style.display = "none";
+          }
+
+          if (!consent) {
+            valid = false;
+            consentError.style.display = "block";
+          } else {
+            consentError.style.display = "none";
+          }
+
+          if (!valid) {
+            showToast("Please review the highlighted fields", "warning");
+            return;
+          }
+
+          const role = document.getElementById("selectedRoleInput").value;
+          const name = document.getElementById("regName").value.trim();
+          const email = document.getElementById("regEmail").value.trim();
+          const patientEmail = document.getElementById("regPatientLinkEmail")?.value.trim() || null;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Creating Account...";
+
+          try {
+            const res = await Api.auth.register({
+              name,
+              email,
+              password: p1,
+              role,
+              patient_email_to_link: patientEmail
+            });
+
+            if (res && res.data) {
+              Api.setToken(res.data.token);
+              Api.setUser(res.data.user);
+              showToast(`Account created for ${name}!`, "success");
+
+              setTimeout(() => {
+                window.location.href = role === "caregiver" ? "caregiver.html" : "dashboard.html";
+              }, 500);
+            }
+          } catch (err) {
+            showToast(err.message || "Registration failed", "danger");
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Complete Registration";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

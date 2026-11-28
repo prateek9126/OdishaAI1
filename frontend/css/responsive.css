@@ -1,0 +1,239 @@
+/* ==========================================================================
+   MASTHISHQ — RESPONSIVE & MOBILE DESIGN
+   ========================================================================== */
+
+/* Mobile Navigation Overlay for Public Pages & App Drawer */
+.mobile-nav-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(17, 17, 17, 0.4);
+  z-index: 85;
+  display: none;
+  backdrop-filter: blur(2px);
+}
+
+.mobile-nav-backdrop.active {
+  display: block;
+}
+
+/* Tablet Screens (<= 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .hero-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .problem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .privacy-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .assistant-container {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+/* Mobile Screens (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+    --space-8: 1.5rem;
+    --space-12: 2rem;
+    --space-16: 2.5rem;
+  }
+
+  .public-header .nav-links,
+  .public-header .nav-actions .btn-login-desktop {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex !important;
+  }
+
+  .public-mobile-drawer {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+    padding: var(--space-4) var(--space-6);
+    display: none;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-md);
+    z-index: 95;
+  }
+
+  .public-mobile-drawer.open {
+    display: flex;
+  }
+
+  .public-mobile-drawer .nav-link {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  /* App Shell Responsive */
+  .app-sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
+
+  .header-date-badge {
+    display: none;
+  }
+
+  .app-header {
+    padding: 0 var(--space-4);
+  }
+
+  .app-content {
+    padding: var(--space-4);
+  }
+
+  /* Assistant Responsive */
+  .assistant-container {
+    grid-template-columns: 1fr;
+    min-height: calc(100vh - 120px);
+  }
+
+  .assistant-sidebar {
+    display: none;
+  }
+
+  .assistant-sidebar.mobile-open {
+    display: flex;
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    z-index: 95;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Section Grids */
+  .problem-grid,
+  .approach-grid,
+  .features-grid,
+  .process-grid,
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .section-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input-wrap {
+    min-width: 100%;
+  }
+
+  .filter-controls {
+    justify-content: flex-start;
+  }
+
+  .modal-box {
+    max-height: 95vh;
+  }
+
+  .auth-card {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .patient-profile-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}
+
+/* Small Handhelds (<= 480px) */
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .role-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ask-suggested-chips {
+    display: none;
+  }
+}

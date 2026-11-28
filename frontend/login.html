@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="auth-page">
+
+  <header class="auth-header">
+    <a href="index.html" class="brand-logo">
+      <span class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v18"/>
+          <path d="M3 12h18"/>
+        </svg>
+      </span>
+      <span>Masthishq</span>
+    </a>
+    <a href="index.html" class="btn btn-outline btn-sm">Back to Home</a>
+  </header>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1 class="auth-title">Sign In</h1>
+      <p class="auth-subtitle">Access your personal memory space or caregiver portal</p>
+
+      <div class="auth-notice-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; color: var(--accent-blue);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>Phase 2 Live Authentication:</strong> Connected to Node.js &amp; SQLite backend. Passwords hashed with bcrypt; sessions secured with JWT.
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address <span class="form-required">*</span></label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="e.g. eleanor.vance@example.com" required value="eleanor.vance@example.com">
+          <span class="form-error-msg">Please enter a valid email address</span>
+        </div>
+
+        <div class="form-group">
+          <div class="flex items-center justify-between">
+            <label class="form-label" for="loginPassword" style="margin-bottom: 0;">Password <span class="form-required">*</span></label>
+            <a href="#" onclick="showForgotPasswordAlert(event)" style="font-size: var(--font-size-xs); color: var(--accent-blue);">Forgot password?</a>
+          </div>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required value="DemoPassword123!">
+          <span class="form-error-msg">Password is required</span>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: var(--space-2);">
+          Sign In
+        </button>
+      </form>
+
+      <!-- Instant Role Demonstration Switcher -->
+      <div class="demo-account-switcher">
+        <h5>Quick Demonstration Shortcuts</h5>
+        <div class="demo-buttons-row">
+          <button type="button" class="demo-btn" onclick="demoLogin('patient')">
+            Log in as Patient (Eleanor)
+          </button>
+          <button type="button" class="demo-btn" onclick="demoLogin('caregiver')">
+            Log in as Caregiver (Sarah)
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="register.html">Register here</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("loginForm");
+      const submitBtn = document.getElementById("loginSubmitBtn");
+
+      if (form) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!validateForm(form)) {
+            showToast("Please enter email and password", "warning");
+            return;
+          }
+
+          const email = document.getElementById("loginEmail").value.trim();
+          const password = document.getElementById("loginPassword").value;
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Authenticating...";
+
+          try {
+            const res = await Api.auth.login(email, password);
+            if (res && res.data) {
+              Api.setToken(res.data.token);
+              Api.setUser(res.data.user);
+              showToast(`Welcome back, ${res.data.user.name}`, "success");
+
+              setTimeout(() => {
+                if (res.data.user.role === 'caregiver') {
+                  window.location.href = "caregiver.html";
+                } else {
+                  window.location.href = "dashboard.html";
+                }
+              }, 400);
+            }
+          } catch (err) {
+            showToast(err.message || "Invalid email or password", "danger");
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Sign In";
+          }
+        });
+      }
+    });
+
+    async function demoLogin(role) {
+      const email = role === "caregiver" ? "sarah.jenkins@example.com" : "eleanor.vance@example.com";
+      document.getElementById("loginEmail").value = email;
+      document.getElementById("loginPassword").value = "DemoPassword123!";
+
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Authenticating...";
+
+      try {
+        const res = await Api.auth.login(email, "DemoPassword123!");
+        if (res && res.data) {
+          Api.setToken(res.data.token);
+          Api.setUser(res.data.user);
+          showToast(`Signed in as ${res.data.user.name}`, "success");
+          setTimeout(() => {
+            window.location.href = res.data.user.role === 'caregiver' ? "caregiver.html" : "dashboard.html";
+          }, 300);
+        }
+      } catch (err) {
+        showToast(err.message || "Authentication failed", "danger");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    }
+
+    function showForgotPasswordAlert(e) {
+      e.preventDefault();
+      showToast("For this demonstration, use the password: DemoPassword123!", "info", 4000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="oliverClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#oliverClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#F1F5F9"/>
+    <circle cx="60" cy="60" r="54" fill="#E2E8F0"/>
+
+    <!-- Clothing: Slate Blue Collared Casual Shirt -->
+    <path d="M22 120 C22 92 38 84 60 84 C82 84 98 92 98 120 Z" fill="#2563EB"/>
+    <!-- Collar -->
+    <polygon points="46,86 56,98 60,86" fill="#1D4ED8"/>
+    <polygon points="74,86 64,98 60,86" fill="#1D4ED8"/>
+    <polygon points="56,98 64,98 60,120" fill="#1E40AF"/>
+
+    <!-- Neck -->
+    <rect x="52" y="68" width="16" height="18" rx="2" fill="#EFCBB2"/>
+
+    <!-- Head / Face -->
+    <path d="M40 48 C40 34 49 30 60 30 C71 30 80 34 80 48 C80 64 71 73 60 73 C49 73 40 64 40 48 Z" fill="#F8D7C2"/>
+
+    <!-- Hair: Salt and pepper cropped hair -->
+    <path d="M38 46 C36 30 46 22 60 22 C74 22 84 30 82 46 C78 36 70 30 58 30 C46 30 40 38 38 46 Z" fill="#475569"/>
+    <!-- Slight receding temples -->
+    <path d="M44 26 C48 24 55 24 60 27" fill="#64748B"/>
+
+    <!-- Ears -->
+    <circle cx="39" cy="52" r="3.8" fill="#F8D7C2"/>
+    <circle cx="81" cy="52" r="3.8" fill="#F8D7C2"/>
+
+    <!-- Eyes (Focused, friendly) -->
+    <circle cx="50" cy="50" r="2.2" fill="#1E293B"/>
+    <circle cx="70" cy="50" r="2.2" fill="#1E293B"/>
+
+    <!-- Eyebrows -->
+    <path d="M45 43 Q50 41 55 43" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+    <path d="M65 43 Q70 41 75 43" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M59 50 Q60 58 63 58" fill="none" stroke="#CB8E6B" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- Friendly brotherly smile -->
+    <path d="M52 64 Q60 68 68 64" fill="none" stroke="#9A3412" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#CBD5E1" stroke-width="3"/>
+</svg>

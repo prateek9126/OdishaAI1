@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Memory Tree — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/family-tree.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" aria-label="Application Sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span>Masthishq</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Navigation</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="assistant.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Assistant</span>
+        </a>
+        <a href="memories.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>My Memories</span>
+        </a>
+        <a href="people.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>People</span>
+        </a>
+        <!-- Active Link: Family Memory Tree -->
+        <a href="family-tree.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0l-7 4m7-4l7 4"/></svg>
+          <span style="font-weight: 600;">Family Memory Tree</span>
+        </a>
+        <a href="objects.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Objects</span>
+        </a>
+        <a href="timeline.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span>Memory Timeline</span>
+        </a>
+        <a href="demo.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Hackathon Demo</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label">View Mode</div>
+          <a href="caregiver.html" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 11px;">
+            Switch to Caregiver View &rarr;
+          </a>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="avatar-placeholder avatar-sm">EV</div>
+          <div class="user-profile-info">
+            <div class="user-name">Eleanor Vance</div>
+            <div class="user-role-label">Patient Memory Space</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <!-- App Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div>
+            <h1 class="header-page-title">Family Memory Tree</h1>
+            <span class="header-page-subtitle">Interactive family structure &amp; personal memory explorer</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="btn btn-secondary btn-sm" onclick="openAddMemberModal()" title="Add a family member">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Add Member</span>
+          </button>
+          <a href="assistant.html" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Ask Assistant</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- App Content -->
+      <main class="app-content">
+        <!-- Interactive Layout Grid -->
+        <div class="family-tree-layout">
+          <!-- Main Left Section: Interactive Family Graph Canvas -->
+          <div class="tree-canvas-card">
+            <!-- Canvas Toolbar -->
+            <div class="tree-canvas-toolbar">
+              <div class="tree-toolbar-group">
+                <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">
+                  Interactive Family Graph
+                </span>
+                <span class="badge badge-verified" style="font-size: 9px;"><span class="badge-dot"></span> Evidence-Connected</span>
+              </div>
+
+              <!-- Zoom & Pan Controls -->
+              <div class="tree-toolbar-group">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="zoomIn()" title="Zoom In" style="padding: 3px 8px; font-weight: 700;">+</button>
+                <span id="zoomLevelLabel" style="font-size: 11px; min-width: 36px; text-align: center; color: var(--text-secondary); font-weight: 600;">100%</span>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="zoomOut()" title="Zoom Out" style="padding: 3px 8px; font-weight: 700;">&minus;</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="resetView()" title="Reset Graph View" style="padding: 3px 8px; font-size: 11px;">Reset</button>
+              </div>
+            </div>
+
+            <!-- Viewport Canvas Area -->
+            <div class="tree-viewport" id="treeViewport">
+              <!-- World Wrapper for Pan & Zoom transforms -->
+              <div class="tree-world" id="treeWorld">
+                <!-- SVG Connections Overlay -->
+                <svg class="tree-svg-overlay" id="treeSvgOverlay"></svg>
+
+                <!-- Generational Rows Container -->
+                <div id="treeGenerationsContainer">
+                  <!-- Rendered dynamically by family-tree.js -->
+                </div>
+              </div>
+
+              <!-- Loading Indicator -->
+              <div id="treeLoadingIndicator" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.85); z-index: 10;">
+                <div style="text-align: center;">
+                  <div class="spinner" style="margin: 0 auto 8px auto;"></div>
+                  <div style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Loading verified family structure...</div>
+                </div>
+              </div>
+
+              <!-- Empty State -->
+              <div id="treeEmptyState" style="display: none; position: absolute; inset: 0; background: #FFFFFF; z-index: 10; display: flex; align-items: center; justify-content: center;">
+                <div class="tree-empty-state">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="tree-empty-icon"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0l-7 4m7-4l7 4"/></svg>
+                  <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px;">Your family tree is not set up yet.</div>
+                  <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 14px;">Ask your caregiver to add family members to begin exploring personal memories.</div>
+                  <button class="btn btn-primary btn-sm" onclick="openAddMemberModal()">Add First Member</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Canvas Footer Legend -->
+            <div style="padding: 8px 16px; border-top: 1px solid var(--border-light); background: #FAFAFA; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: var(--text-muted);">
+              <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1"><span class="status-indicator status-verified"></span> Verified Records</span>
+                <span class="flex items-center gap-1"><span class="status-indicator status-pending"></span> Needs Review</span>
+                <span class="flex items-center gap-1"><span class="status-indicator status-unverified"></span> Unverified</span>
+              </div>
+              <div>Tip: Click and drag canvas to pan &bull; Scroll to zoom</div>
+            </div>
+          </div>
+
+          <!-- Right Section: Selected Family Member Detail Panel -->
+          <div class="family-detail-panel" id="familyDetailPanel">
+            <div style="text-align: center; padding: 40px 10px; color: var(--text-muted); font-size: 12px;">
+              Select any family member node to explore their personal memories, photographs, and shared events.
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3 & 4: Family Meetings Management (Full-Width) -->
+        <div class="family-meetings-container">
+          <!-- Section 3: Upcoming Family Meetings -->
+          <section class="family-meetings-card" aria-labelledby="upcomingMeetingsTitle">
+            <div class="meetings-header-bar">
+              <div class="meetings-header-text">
+                <h2 id="upcomingMeetingsTitle">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <span>UPCOMING FAMILY MEETINGS</span>
+                  <span id="upcomingMeetingsCountBadge" class="badge badge-verified" style="font-size: 10px; padding: 1px 6px;">0</span>
+                </h2>
+                <p>Stay connected with your family. View upcoming visits, appointments, and important occasions.</p>
+              </div>
+
+              <div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openAddMeetingModal()" title="Schedule a new family visit or appointment">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>+ Add Meeting</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Upcoming Meetings Grid -->
+            <div id="upcomingMeetingsGrid" class="meetings-grid">
+              <!-- Rendered dynamically by family-tree.js -->
+            </div>
+
+            <!-- Empty State for Upcoming Meetings -->
+            <div id="upcomingMeetingsEmpty" style="display: none; padding: 36px 20px; text-align: center; color: var(--text-secondary);">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.6" style="margin-bottom: 8px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px;">No upcoming family meetings scheduled.</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Plan visits, memory sessions, or doctor appointments with family members.</div>
+              <button class="btn btn-secondary btn-sm" onclick="openAddMeetingModal()">Schedule First Meeting</button>
+            </div>
+          </section>
+
+          <!-- Section 4: Past Family Meetings -->
+          <section class="family-meetings-card" aria-labelledby="pastMeetingsTitle">
+            <div class="meetings-header-bar" style="background: #FAFAFA;">
+              <div class="meetings-header-text">
+                <h2 id="pastMeetingsTitle" style="color: #475569;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 14 14"></polyline>
+                  </svg>
+                  <span>PAST FAMILY MEETINGS</span>
+                  <span id="pastMeetingsCountBadge" class="badge badge-neutral" style="font-size: 10px; padding: 1px 6px;">0</span>
+                </h2>
+                <p>Review past completed visits, conversations, and clinical checkups.</p>
+              </div>
+
+              <div>
+                <button type="button" class="past-meetings-toggle-btn" id="pastMeetingsToggleBtn" onclick="togglePastMeetings()">
+                  <span>Show Past Meetings</span>
+                  <span id="pastToggleArrow">&darr;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Past Meetings Grid (Collapsible) -->
+            <div id="pastMeetingsGrid" class="meetings-grid" style="display: none;">
+              <!-- Rendered dynamically by family-tree.js -->
+            </div>
+
+            <!-- Empty State for Past Meetings -->
+            <div id="pastMeetingsEmpty" style="display: none; padding: 24px 20px; text-align: center; color: var(--text-muted); font-size: 12px;">
+              No past family meetings recorded yet.
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Photo Preview Modal -->
+  <div id="photoPreviewModal" class="modal" style="display: none; align-items: center; justify-content: center; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 1000; padding: 20px;">
+    <div class="modal-dialog" style="max-width: 600px; width: 100%; background: #FFFFFF; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border-light);">
+        <h3 id="previewModalTitle" style="font-size: 13px; font-weight: 600; margin: 0;">Family Photograph</h3>
+        <button type="button" class="btn-text" onclick="closePhotoModal()" style="font-size: 18px; line-height: 1; color: var(--text-muted);">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 16px; text-align: center; background: #000000;">
+        <img id="previewModalImage" src="" alt="Memory photograph" style="max-width: 100%; max-height: 380px; object-fit: contain; border-radius: 4px;">
+      </div>
+      <div class="modal-footer" style="padding: 12px 16px; background: #FAFAFA; border-top: 1px solid var(--border-light); text-align: left;">
+        <div id="previewModalDesc" style="font-size: 11px; color: var(--text-primary); margin-bottom: 4px;"></div>
+        <div id="previewModalDate" style="font-size: 10px; color: var(--text-muted);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Caregiver Modal: Add Family Member -->
+  <div id="addMemberModal" class="modal" style="display: none; align-items: center; justify-content: center; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 1000; padding: 20px;">
+    <div class="modal-dialog" style="max-width: 460px; width: 100%; background: #FFFFFF; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border-light);">
+        <h3 style="font-size: 14px; font-weight: 600; margin: 0;">Add Family Member</h3>
+        <button type="button" class="btn-text" onclick="closeAddMemberModal()" style="font-size: 18px; line-height: 1; color: var(--text-muted);">&times;</button>
+      </div>
+      <form onsubmit="submitAddMember(event)" style="padding: 18px;">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Full Name *</label>
+          <input type="text" id="newMemberName" class="form-control" placeholder="e.g. Rahul Jenkins" required style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Relationship to Patient *</label>
+          <input type="text" id="newMemberRel" class="form-control" placeholder="e.g. Grandson, Daughter, Brother" required style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Generation</label>
+          <select id="newMemberGen" class="form-control" style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+            <option value="-2">Generation -2 (Grandparents)</option>
+            <option value="-1">Generation -1 (Parents / Aunts / Uncles)</option>
+            <option value="0" selected>Generation 0 (Patient / Spouse / Siblings)</option>
+            <option value="1">Generation +1 (Children / Nieces / Nephews)</option>
+            <option value="2">Generation +2 (Grandchildren)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Date of Birth (Optional)</label>
+          <input type="date" id="newMemberBirth" class="form-control" style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Notes &amp; Key Details</label>
+          <textarea id="newMemberNotes" class="form-control" rows="2" placeholder="e.g. Visits on alternate Thursdays, plays chess" style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn btn-secondary" onclick="closeAddMemberModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Caregiver Modal: Add Memory for Member -->
+  <div id="addMemoryModal" class="modal" style="display: none; align-items: center; justify-content: center; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 1000; padding: 20px;">
+    <div class="modal-dialog" style="max-width: 480px; width: 100%; background: #FFFFFF; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-color);">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border-light);">
+        <div>
+          <h3 style="font-size: 14px; font-weight: 600; margin: 0;">Add Memory for <span id="addMemoryPersonName">Family Member</span></h3>
+          <span style="font-size: 11px; color: var(--text-muted);">Caregiver-verified autobiographical memory entry</span>
+        </div>
+        <button type="button" class="btn-text" onclick="closeAddMemoryModal()" style="font-size: 18px; line-height: 1; color: var(--text-muted);">&times;</button>
+      </div>
+      <form onsubmit="submitAddMemory(event)" style="padding: 18px;">
+        <input type="hidden" id="addMemoryPersonId">
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Memory Title *</label>
+          <input type="text" id="newMemoryTitle" class="form-control" placeholder="e.g. Afternoon Tea with Rahul" required style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Category</label>
+          <select id="newMemoryCategory" class="form-control" style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+            <option value="Family" selected>Family</option>
+            <option value="Events">Events</option>
+            <option value="Places">Places</option>
+            <option value="Personal Experiences">Personal Experiences</option>
+            <option value="Routine">Routine</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Event Date</label>
+          <input type="date" id="newMemoryDate" class="form-control" style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px;">Description &amp; Context *</label>
+          <textarea id="newMemoryDesc" class="form-control" rows="3" placeholder="Describe the interaction, conversation, or shared activity..." required style="width: 100%; padding: 8px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn btn-secondary" onclick="closeAddMemoryModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Schedule or Edit Family Meeting -->
+  <div id="meetingModal" class="modal" style="display: none; align-items: center; justify-content: center; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 1000; padding: 20px;">
+    <div class="modal-dialog" style="max-width: 520px; width: 100%; background: #FFFFFF; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--border-light); background: #FAFAFA;">
+        <div>
+          <h3 id="meetingModalTitle" style="font-size: 15px; font-weight: 700; margin: 0; color: #0F172A;">Schedule Family Meeting</h3>
+          <span style="font-size: 11px; color: var(--text-muted);">Coordinate family visits, clinical conferences, and shared occasions</span>
+        </div>
+        <button type="button" class="btn-text" onclick="closeMeetingModal()" style="font-size: 20px; line-height: 1; color: var(--text-muted); cursor: pointer;">&times;</button>
+      </div>
+
+      <form onsubmit="submitMeetingForm(event)" style="padding: 20px; max-height: calc(85vh - 100px); overflow-y: auto;">
+        <input type="hidden" id="meetingId">
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Meeting Title *</label>
+          <input type="text" id="meetingTitle" class="form-control" placeholder="e.g. Sunday Afternoon Tea & Memory Album" required style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Meeting Date *</label>
+            <input type="date" id="meetingDate" class="form-control" required style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+          </div>
+
+          <div class="form-group">
+            <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Time *</label>
+            <input type="time" id="meetingTime" class="form-control" required style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div class="form-group">
+            <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Purpose / Category</label>
+            <select id="meetingPurpose" class="form-control" style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+              <option value="Family Visit & Memory Review" selected>Family Visit &amp; Memory Review</option>
+              <option value="Medical Consultation">Medical Consultation</option>
+              <option value="Social & Cognitive Engagement">Social &amp; Cognitive Engagement</option>
+              <option value="Family Gathering">Family Gathering</option>
+              <option value="Celebration / Birthday">Celebration / Birthday</option>
+              <option value="Routine Caregiver Check">Routine Caregiver Check</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Duration</label>
+            <select id="meetingDuration" class="form-control" style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+              <option value="30">30 minutes</option>
+              <option value="45">45 minutes</option>
+              <option value="60" selected>1 hour (60 min)</option>
+              <option value="90">1.5 hours (90 min)</option>
+              <option value="120">2 hours (120 min)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Location *</label>
+          <input type="text" id="meetingLocation" class="form-control" placeholder="e.g. Living Room & Sunroom, 42 Maplewood Ave" required style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Participating Family Members</label>
+          <div id="meetingParticipantsChecklist" class="participants-checklist">
+            <!-- Populated dynamically with family members -->
+          </div>
+          <span style="font-size: 10px; color: var(--text-muted); margin-top: 3px; display: block;">Select all family members attending this meeting</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Status</label>
+          <select id="meetingStatus" class="form-control" style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+            <option value="scheduled" selected>Scheduled</option>
+            <option value="rescheduled">Rescheduled</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label style="font-size: 11px; font-weight: 600; display: block; margin-bottom: 4px; color: #1E293B;">Agenda / Notes</label>
+          <textarea id="meetingNotes" class="form-control" rows="2" placeholder="e.g. Bring photo albums, discuss medication changes..." style="width: 100%; padding: 8px 10px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border-light); padding-top: 14px;">
+          <button type="button" class="btn btn-secondary" onclick="closeMeetingModal()">Cancel</button>
+          <button type="submit" id="saveMeetingBtn" class="btn btn-primary">Save Meeting</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/family-tree.js"></script>
+</body>
+</html>

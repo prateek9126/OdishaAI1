@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="miriamClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#miriamClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#FFF7ED"/>
+    <circle cx="60" cy="60" r="54" fill="#FFEDD5"/>
+
+    <!-- Clothing: Burgundy knit top & silk scarf -->
+    <path d="M22 120 C22 92 38 82 60 82 C82 82 98 92 98 120 Z" fill="#991B1B"/>
+    <!-- Silk scarf accent -->
+    <path d="M50 84 Q60 92 70 84 Q65 96 60 98 Q55 96 50 84 Z" fill="#EA580C"/>
+
+    <!-- Neck -->
+    <rect x="52" y="66" width="16" height="20" rx="3" fill="#F8DAC5"/>
+
+    <!-- Head / Face -->
+    <ellipse cx="60" cy="52" rx="21" ry="23" fill="#FDE6D7"/>
+
+    <!-- Hair: Shoulder-length styled chestnut-brown curls -->
+    <path d="M36 50 C34 32 44 24 60 24 C76 24 86 32 84 50 C82 36 74 30 60 30 C46 30 38 36 36 50 Z" fill="#78350F"/>
+    <circle cx="36" cy="46" r="6" fill="#78350F"/>
+    <circle cx="36" cy="56" r="6" fill="#78350F"/>
+    <circle cx="84" cy="46" r="6" fill="#78350F"/>
+    <circle cx="84" cy="56" r="6" fill="#78350F"/>
+
+    <!-- Ears & Studs -->
+    <circle cx="38" cy="53" r="3.8" fill="#FDE6D7"/>
+    <circle cx="82" cy="53" r="3.8" fill="#FDE6D7"/>
+    <circle cx="38" cy="55" r="1.5" fill="#D97706"/>
+    <circle cx="82" cy="55" r="1.5" fill="#D97706"/>
+
+    <!-- Eyes -->
+    <circle cx="51" cy="51" r="2.2" fill="#1E293B"/>
+    <circle cx="69" cy="51" r="2.2" fill="#1E293B"/>
+
+    <!-- Eyebrows -->
+    <path d="M46 44 Q51 42 56 44" fill="none" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M64 44 Q69 42 74 44" fill="none" stroke="#78350F" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M59 52 Q60 58 63 58" fill="none" stroke="#DDAA88" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Smile -->
+    <path d="M52 64 Q60 68 68 64" fill="none" stroke="#BE123C" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#FED7AA" stroke-width="3"/>
+</svg>

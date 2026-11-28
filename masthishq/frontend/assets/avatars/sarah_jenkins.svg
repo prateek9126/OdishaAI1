@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <clipPath id="sarahClip">
+      <circle cx="60" cy="60" r="58"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#sarahClip)">
+    <!-- Background -->
+    <rect width="120" height="120" fill="#F0FDF4"/>
+    <circle cx="60" cy="60" r="54" fill="#DCFCE7"/>
+
+    <!-- Clothing: Teal healthcare cardigan / top -->
+    <path d="M22 120 C22 90 38 82 60 82 C82 82 98 90 98 120 Z" fill="#0D9488"/>
+    <path d="M50 84 L60 98 L70 84 Z" fill="#F0FDFA"/>
+
+    <!-- Neck -->
+    <rect x="52" y="66" width="16" height="20" rx="3" fill="#F6D5BD"/>
+    <path d="M52 74 C56 77 64 77 68 74" fill="none" stroke="#E2B499" stroke-width="1.5"/>
+
+    <!-- Head / Face -->
+    <ellipse cx="60" cy="52" rx="21" ry="23" fill="#FCE5D8"/>
+
+    <!-- Hair: Warm Brunette, pulled back in professional half-up style -->
+    <path d="M36 50 C34 32 44 24 60 24 C76 24 86 32 84 50 C82 36 74 30 60 30 C46 30 38 36 36 50 Z" fill="#451A03"/>
+    <path d="M37 46 C34 56 36 68 38 72 C35 62 36 52 38 46" fill="#451A03"/>
+    <path d="M83 46 C86 56 84 68 82 72 C85 62 84 52 82 46" fill="#451A03"/>
+    <!-- Hair bun / clip at top -->
+    <ellipse cx="60" cy="23" rx="10" ry="6" fill="#5A2304"/>
+
+    <!-- Ears & Small Pearl Studs -->
+    <circle cx="39" cy="53" r="3.8" fill="#FCE5D8"/>
+    <circle cx="81" cy="53" r="3.8" fill="#FCE5D8"/>
+    <circle cx="39" cy="54" r="1.5" fill="#FFFFFF"/>
+    <circle cx="81" cy="54" r="1.5" fill="#FFFFFF"/>
+
+    <!-- Eyes -->
+    <ellipse cx="51" cy="51" rx="2.5" ry="2.2" fill="#1E293B"/>
+    <circle cx="52" cy="50.2" r="0.8" fill="#FFFFFF"/>
+    <ellipse cx="69" cy="51" rx="2.5" ry="2.2" fill="#1E293B"/>
+    <circle cx="70" cy="50.2" r="0.8" fill="#FFFFFF"/>
+
+    <!-- Eyebrows -->
+    <path d="M46 44 Q51 41 56 43" fill="none" stroke="#5A2304" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M64 43 Q69 41 74 44" fill="none" stroke="#5A2304" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M59 52 Q60 58 63 58" fill="none" stroke="#D99B77" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Kind, caring smile -->
+    <path d="M52 64 Q60 69 68 64" fill="none" stroke="#991B1B" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#A7F3D0" stroke-width="3"/>
+</svg>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recognized People — Masthishq</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="app-sidebar" aria-label="Application Sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand-logo">
+          <span class="brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3v18"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </span>
+          <span>Masthishq</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Navigation</span>
+        <a href="dashboard.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="assistant.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Assistant</span>
+        </a>
+        <a href="memories.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>My Memories</span>
+        </a>
+        <a href="people.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>People</span>
+        </a>
+        <a href="family-tree.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m0 0l-7 4m7-4l7 4"/></svg>
+          <span>Family Memory Tree</span>
+        </a>
+        <a href="objects.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Objects</span>
+        </a>
+        <a href="timeline.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span data-i18n="nav.timeline">Memory Timeline</span>
+        </a>
+        <a href="demo.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span data-i18n="nav.demo" style="font-weight: 600;">Hackathon Demo</span>
+        </a>
+        <a href="onboarding.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-i18n="nav.onboarding">Getting Started</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav.settings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="role-switcher-card">
+          <div class="role-switcher-label">View Mode</div>
+          <a href="caregiver.html" class="btn btn-secondary btn-sm" style="width: 100%; font-size: 11px;">
+            Switch to Caregiver View &rarr;
+          </a>
+        </div>
+
+        <div class="user-profile-badge">
+          <div class="avatar-placeholder avatar-sm">EV</div>
+          <div class="user-profile-info">
+            <div class="user-name">Eleanor Vance</div>
+            <div class="user-role-label">Patient Memory Space</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Toggle navigation drawer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="header-title-wrap">
+            <h1 class="header-page-title">Recognized People</h1>
+            <span class="header-page-subtitle">Family members, caregivers, and medical team directory</span>
+          </div>
+        </div>
+
+        <div class="header-right" style="display: flex; gap: 8px; align-items: center;">
+          <!-- Text Sizing -->
+          <div style="display: flex; gap: 2px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 4px;">
+            <button class="btn-text" onclick="setQuickFontSize('normal')" style="padding: 2px 6px; font-size: 11px; font-weight: 600;" title="Normal font size">A</button>
+            <button class="btn-text" onclick="setQuickFontSize('large')" style="padding: 2px 6px; font-size: 13px; font-weight: 600;" title="Large font size">A+</button>
+            <button class="btn-text" onclick="setQuickFontSize('xlarge')" style="padding: 2px 6px; font-size: 15px; font-weight: 600;" title="Extra large font size">A++</button>
+          </div>
+
+          <!-- Language Selector -->
+          <div class="header-lang-switcher" style="display: flex; gap: 4px; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 2px 6px;">
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 500;">Lang:</span>
+            <button class="btn-text" onclick="I18n.switchLanguage('en')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">EN</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('hi')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">HI</button>
+            <button class="btn-text" onclick="I18n.switchLanguage('or')" style="font-size: 11px; padding: 2px 4px; font-weight: 600;">OR</button>
+          </div>
+
+          <button class="btn btn-outline" onclick="openFaceScannerModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.5 8.5 0 0 1 13 0"/></svg>
+            <span>Face Scanner</span>
+          </button>
+          <button class="btn btn-primary" onclick="openAddPersonModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Person</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- Search and Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="peopleSearchInput" class="form-input" placeholder="Search people by name, relationship, or role...">
+          </div>
+
+          <div class="filter-controls">
+            <span class="badge badge-neutral" id="peopleTotalCount">Loading...</span>
+          </div>
+        </div>
+
+        <!-- People Card Grid -->
+        <div class="people-card-grid" id="peopleGrid">
+          <!-- Rendered dynamically by people.js -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Person Modal -->
+  <div class="modal-overlay" id="personModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="personModalTitle">Add Recognized Person</h3>
+        <button class="btn-icon" onclick="closeModal('personModal')" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="personForm" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="personNameInput">Full Name <span class="form-required">*</span></label>
+            <input type="text" id="personNameInput" class="form-input" placeholder="e.g. Dr. Robert Hayes" required>
+            <span class="form-error-msg">Name is required</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="personRelationInput">Relationship / Role <span class="form-required">*</span></label>
+            <input type="text" id="personRelationInput" class="form-input" placeholder="e.g. Daughter, Neurologist, Neighbor" required>
+            <span class="form-error-msg">Relationship is required</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="personPhoneInput">Contact Phone</label>
+            <input type="text" id="personPhoneInput" class="form-input" placeholder="e.g. +1 (555) 234-5678">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="personLastInteractionInput">Last Interaction Detail</label>
+            <input type="text" id="personLastInteractionInput" class="form-input" placeholder="e.g. Visited yesterday afternoon">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="personNotesInput">Personal Context Notes</label>
+            <textarea id="personNotesInput" class="form-textarea" placeholder="Helpful context notes to help Eleanor remember this person..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('personModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Person</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Associated Memories Modal -->
+  <div class="modal-overlay" id="associatedMemoriesModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Memories Linked to <span id="associatedPersonName" style="color: var(--accent-blue);"></span></h3>
+        <button class="btn-icon" onclick="closeModal('associatedMemoriesModal')" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="card-list" id="associatedMemoriesList">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('associatedMemoriesModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Face Recognition Scanner & Enrollment Modal -->
+  <div class="modal-overlay" id="faceScannerModal">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Computer Vision Face Recognition</h3>
+        <button class="btn-icon" onclick="closeFaceScannerModal()" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="alert alert-info" style="margin-bottom: var(--space-4); background-color: #F0F7FF; border: 1px solid #BFDBFE; font-size: 12px; color: #1E3A8A;">
+          <strong>Biometric Security Boundary:</strong> Facial feature descriptors are extracted as normalized geometric landmark vectors. Raw face photographs are not stored unnecessarily. Explicit consent is required before enrollment.
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+          <!-- Camera / Input View -->
+          <div>
+            <div class="camera-preview-container" style="height: 220px; background: #111; border-radius: 6px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+              <video id="faceScannerVideo" autoplay playsinline muted style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+              <div id="faceScannerPlaceholder" style="text-align: center; color: #888; padding: 20px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 8px auto;"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.5 8.5 0 0 1 13 0"/></svg>
+                <div style="font-size: 12px; font-weight: 500;">Camera Inactive</div>
+                <div style="font-size: 10px; color: #666;">Start camera or upload photo to test recognition</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2" style="margin-top: 10px;">
+              <button type="button" class="btn btn-primary btn-sm" id="startFaceCameraBtn">Connect Camera</button>
+              <button type="button" class="btn btn-outline btn-sm" id="stopFaceCameraBtn" style="display: none;">Disconnect</button>
+              <button type="button" class="btn btn-outline btn-sm" id="uploadFacePhotoBtn">Upload Photo</button>
+              <input type="file" id="facePhotoFileInput" accept="image/*" style="display: none;">
+            </div>
+          </div>
+
+          <!-- Recognition Results & Contextual Memory Intro -->
+          <div>
+            <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">Recognition Results:</div>
+            
+            <div id="faceRecognitionResultCard" style="padding: 14px; background: #F9FAFB; border: 1px solid var(--border-color); border-radius: 6px; min-height: 180px;">
+              <div id="faceResultEmptyMsg" style="text-align: center; color: var(--text-muted); padding: 40px 10px; font-size: 12px;">
+                Click "Run Face Recognition" below to compare facial features against enrolled family members.
+              </div>
+
+              <div id="faceResultContent" style="display: none;">
+                <div class="flex items-center justify-between" style="border-bottom: 1px solid var(--border-light); padding-bottom: 6px; margin-bottom: 8px;">
+                  <span id="faceResultPersonName" style="font-size: 15px; font-weight: 600; color: var(--text-primary);">Person Name</span>
+                  <span id="faceResultConfidenceBadge" class="badge badge-verified"><span class="badge-dot"></span> 96% Match</span>
+                </div>
+                <div id="faceResultRelationship" style="font-size: 12px; color: var(--accent-blue); font-weight: 500; margin-bottom: 6px;">Daughter &amp; Primary Caregiver</div>
+                <div id="faceResultIntro" style="font-size: 12px; line-height: 1.5; color: var(--text-primary); margin-bottom: 10px; padding: 8px; background: #FFFFFF; border-radius: 4px; border: 1px solid var(--border-light);">
+                  Contextual introduction will appear here.
+                </div>
+                <div id="faceResultMemoriesSnippet" style="font-size: 11px; color: var(--text-secondary);"></div>
+              </div>
+
+              <!-- Unrecognized Alert -->
+              <div id="faceUnrecognizedMsg" style="display: none; padding: 10px; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 4px; color: #991B1B; font-size: 12px;">
+                <strong>I am not sure who this person is.</strong>
+                <div style="font-size: 11px; margin-top: 4px; color: #B91C1C;">
+                  No matching enrolled biometric features found (confidence &lt; 70%). To protect patient safety, unverified individuals are not forced into an identity match.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeFaceScannerModal()">Close</button>
+        <button type="button" class="btn btn-primary" id="runFaceRecognitionBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Run Face Recognition</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/people.js"></script>
+</body>
+</html>
