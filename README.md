@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MASTHISHQ (मस्तिष्क / ମସ୍ତିଷ୍କ)
 ## AI-Powered Cognitive Assistance Platform for Memory Support
 ### Full-Stack Multimodal AI Engine (Phases 1-8 Complete: Advanced AI Intelligence, Multimodal Reasoning & Real-World Validation)
@@ -99,3 +100,6 @@ All 70 tests execute in approximately 3.8 seconds with zero external test framew
 - **[Security Architecture & Privacy](docs/SECURITY.md):** Threat model, RBAC isolation, biometric privacy, magic bytes, and rate limits.
 - **[Deployment Guide](docs/DEPLOYMENT.md):** Deployment guides for Render (`render.yaml`), Vercel (`vercel.json`), Netlify (`_redirects`), and Linux VPS.
 - **[Testing Documentation](docs/TESTING.md):** Detailed breakdown of test suites and isolation verification.
+=======
+# OdishaAI1
+>>>>>>> a327422433f494bf1f044b01e66b14b9d73a970a
